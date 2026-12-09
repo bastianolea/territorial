@@ -1,3 +1,6 @@
+# territorial 0.9.18 (2026/12/09)
+- Cambios menores: argumentos en singular para funciones `as_x()`
+
 # territorial 0.9.17 (2026/11/27)
 - Nuevas funciones: `as_nombre_provincia()` y `as_codigo_provincia()`, análogas a sus pares para regiones de Chile.
 - Nueva función: `ubicar_provincias()` sirve para saber en qué región se encuentra una provincia, ya sea por su nombre o su código.
