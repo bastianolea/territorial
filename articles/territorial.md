@@ -36,9 +36,9 @@ library(territorial)
 sample(comunas(), 12)
 ```
 
-     [1] "Melipilla"    "Ercilla"      "La Ligua"     "María Elena"  "Conchalí"
-     [6] "Pumanque"     "Futaleufú"    "Salamanca"    "Pitrufquén"   "San Gregorio"
-    [11] "San Esteban"  "Paillaco"    
+     [1] "María Pinto" "Santa Cruz"  "San Joaquín" "Quilleco"    "Lo Prado"
+     [6] "Gorbea"      "Requínoa"    "La Granja"   "Quillón"     "Aysén"
+    [11] "Putre"       "Putaendo"   
 
 Del mismo modo,
 [`codigos_comunas()`](https://bastianolea.github.io/territorial/reference/codigos_comunas.md)
@@ -50,7 +50,7 @@ válidos:
 sample(codigos_comunas(), 12)
 ```
 
-     [1]  6101  9110  6103  8304  6112  3101 15201  4202  4203 13504  8104 14201
+     [1] 13106 15102 13120 10205 10209  1401  4302  6111  5401  6103  8308 11301
 
 ### Tabla de comunas, provincias y regiones de Chile
 
@@ -355,18 +355,18 @@ base
 ```
 
     # A tibble: 972 × 4
-       nombre_comuna   codigo_comuna name    value
-       <chr>                   <dbl> <chr>   <dbl>
-     1 Chonchi                 10203 c     0.00300
-     2 Coyhaique               11101 b     0.00345
-     3 Valparaíso               5101 b     0.00471
-     4 Tierra Amarilla          3103 b     0.00639
-     5 Algarrobo                5602 b     0.00652
-     6 San Ramón               13131 b     0.00814
-     7 Natales                 12401 b     0.00881
-     8 Buin                    13402 c     0.00884
-     9 Hualaihué               10403 a     0.00897
-    10 La Unión                14201 c     0.0106
+       nombre_comuna codigo_comuna name    value
+       <chr>                 <dbl> <chr>   <dbl>
+     1 Talcahuano             8110 a     0.00118
+     2 El Quisco              5604 b     0.00161
+     3 Cerro Navia           13103 a     0.00215
+     4 Coihueco              16302 b     0.00341
+     5 Illapel                4201 c     0.00475
+     6 Cerrillos             13102 b     0.00596
+     7 Cunco                  9103 b     0.00641
+     8 Quilpué                5801 a     0.00837
+     9 Hualaihué             10403 c     0.00886
+    10 Villarrica             9120 a     0.00940
     # ℹ 962 more rows
 
 Esta tabla tiene 972 filas, ¿cómo confirmar si existen datos para todas
@@ -384,7 +384,7 @@ base |>
     Warning: La cantidad de comunas es anómala: hay 324, pero deberían ser 346. Revísalas
     con `territorial::validar_comunas()`
 
-    → Las comunas faltantes son: Colchane, Pica, Calama, Putaendo, Santiago, Pedro Aguirre Cerda, Peñalolén, Renca, Rancagua, Quinta de Tilcoco, Lolol, Maule, Licantén, Molina, Chillán, San Ignacio, Ninhue, Tomé, Alto Biobío, Valdivia, Puerto Varas y Laguna Blanca
+    → Las comunas faltantes son: Iquique, Camiña, La Higuera, Monte Patria, Concón, Santa María, El Bosque, El Monte, Quinta de Tilcoco, Pencahue, Cauquenes, Sagrada Familia, Vichuquén, Colbún, Coronel, Santa Bárbara, Gorbea, Loncoche, Curacautín, Panguipulli, O'Higgins y Río Ibáñez
 
 La función
 [`contar_comunas()`](https://bastianolea.github.io/territorial/reference/contar_comunas.md)
@@ -402,19 +402,19 @@ base |>
   buscar_comuna("Alto")
 ```
 
-    ! Se encontraron 27 resultados, mostrando sólo 6.
+    ! Se encontraron 30 resultados, mostrando sólo 6.
 
-    ℹ Los resultados más cercanos al término `Alto` son: Puente Alto, Alto Hospicio y Alto del Carmen
+    ℹ Los resultados más cercanos al término `Alto` son: Alto del Carmen, Puente Alto, Alto Hospicio y Alto Biobío
 
     # A tibble: 6 × 5
-      nombre_comuna   codigo_comuna name   value puntaje
-      <chr>                   <dbl> <chr>  <dbl>   <dbl>
-    1 Puente Alto             13201 b     0.0764       1
-    2 Alto Hospicio            1107 a     0.0778       1
-    3 Alto del Carmen          3302 a     0.333        1
-    4 Puente Alto             13201 a     0.500        1
-    5 Alto Hospicio            1107 c     0.592        1
-    6 Alto Hospicio            1107 b     0.619        1
+      nombre_comuna   codigo_comuna name  value puntaje
+      <chr>                   <dbl> <chr> <dbl>   <dbl>
+    1 Alto del Carmen          3302 b     0.127       1
+    2 Puente Alto             13201 b     0.150       1
+    3 Alto Hospicio            1107 a     0.214       1
+    4 Alto Biobío              8314 a     0.232       1
+    5 Alto Hospicio            1107 c     0.327       1
+    6 Alto Hospicio            1107 b     0.341       1
 
 ### Crear nombres de comunas a partir de códigos únicos territoriales
 
@@ -701,11 +701,11 @@ territorios |>
     # A tibble: 5 × 3
       codigo_comuna nombre_comuna clasificacion
               <dbl> <chr>         <fct>
-    1         15202 General Lagos Rural
-    2         10108 Maullín       Rural
-    3          5605 El Tabo       Mixta
-    4          6301 San Fernando  Urbana
-    5         13505 San Pedro     Rural        
+    1         16302 Coihueco      Rural
+    2          6303 Chimbarongo   Rural
+    3         13504 María Pinto   Rural
+    4         10206 Puqueldón     Rural
+    5          5705 Putaendo      Rural        
 
 Si sólo necesitas saber si una comuna es rural, usa
 [`is_rural()`](https://bastianolea.github.io/territorial/reference/is_rural.md),

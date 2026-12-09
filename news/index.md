@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## territorial 0.9.18 (2026/12/09)
+
+- Cambios menores: argumentos en singular para funciones `as_x()`
+
 ## territorial 0.9.17 (2026/11/27)
 
 - Nuevas funciones:

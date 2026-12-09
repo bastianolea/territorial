@@ -9,12 +9,12 @@ ninguna.
 ## Uso
 
 ``` r
-as_capital_regional(codigos_regiones)
+as_capital_regional(codigo_region)
 ```
 
 ## Argumentos
 
-- codigos_regiones:
+- codigo_region:
 
   Códigos regionales en formato numérico, o nombres de regiones (como en
   [`regiones()`](https://bastianolea.github.io/territorial/reference/regiones.md))

@@ -10,12 +10,12 @@ Retorna NA si no corresponde con ninguna.
 ## Uso
 
 ``` r
-as_codigo_comuna(nombres_comunas)
+as_codigo_comuna(nombre_comuna)
 ```
 
 ## Argumentos
 
-- nombres_comunas:
+- nombre_comuna:
 
   Nombres de comuna (como los que aparecen en
   [`comunas()`](https://bastianolea.github.io/territorial/reference/comunas.md))

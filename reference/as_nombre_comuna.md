@@ -8,12 +8,12 @@ corresponde con ninguna.
 ## Uso
 
 ``` r
-as_nombre_comuna(codigos_comunas)
+as_nombre_comuna(codigo_comuna)
 ```
 
 ## Argumentos
 
-- codigos_comunas:
+- codigo_comuna:
 
   Códigos comunales en formato numérico
 
