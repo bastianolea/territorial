@@ -4,10 +4,10 @@
 \alias{as_codigo_comuna}
 \title{Convertir nombres de comunas a códigos comunales}
 \usage{
-as_codigo_comuna(nombres_comunas)
+as_codigo_comuna(nombre_comuna)
 }
 \arguments{
-\item{nombres_comunas}{Nombres de comuna (como los que aparecen en \code{\link[=comunas]{comunas()}}) en formato caracter.}
+\item{nombre_comuna}{Nombres de comuna (como los que aparecen en \code{\link[=comunas]{comunas()}}) en formato caracter.}
 }
 \value{
 Vector numérico con códigos de comuna.

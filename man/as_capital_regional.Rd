@@ -4,10 +4,10 @@
 \alias{as_capital_regional}
 \title{Convertir regiones a capitales regionales}
 \usage{
-as_capital_regional(codigos_regiones)
+as_capital_regional(codigo_region)
 }
 \arguments{
-\item{codigos_regiones}{Códigos regionales en formato numérico, o nombres de regiones (como en \code{\link[=regiones]{regiones()}})}
+\item{codigo_region}{Códigos regionales en formato numérico, o nombres de regiones (como en \code{\link[=regiones]{regiones()}})}
 }
 \value{
 Vector con nombres de comunas capitales regionales

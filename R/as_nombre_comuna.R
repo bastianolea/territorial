@@ -2,7 +2,7 @@
 #'
 #' Entregando códigos comunales (como los que aparecen en [territorial::territorios]), retorna los nombres de comuna correspondientes. Retorna NA si no corresponde con ninguna.
 #'
-#' @param codigos_comunas Códigos comunales en formato numérico
+#' @param codigo_comuna Códigos comunales en formato numérico
 #'
 #' @returns Vector con nombres de comuna
 #' @examples
@@ -12,11 +12,11 @@
 #'
 #' @seealso [as_codigo_comuna()] para la conversión inversa, e [is_codigo_comuna()] para verificar que los códigos sean válidos. Si tus códigos son anteriores a 2018, revisa [actualizar_codigo_comuna()].
 #' @export
-as_nombre_comuna <- function(codigos_comunas) {
-  # codigos_comunas <- c(1401, 1403, 9999, 1404)
-  # codigos_comunas <- c(1401, 1403, 9999, 1404, 14904)
-  # codigos_comunas <- c(1401, 1403, 9999, 1404, NA, 14904)
-  if (!is.numeric(codigos_comunas)) {
+as_nombre_comuna <- function(codigo_comuna) {
+  # codigo_comuna <- c(1401, 1403, 9999, 1404)
+  # codigo_comuna <- c(1401, 1403, 9999, 1404, 14904)
+  # codigo_comuna <- c(1401, 1403, 9999, 1404, NA, 14904)
+  if (!is.numeric(codigo_comuna)) {
     cli::cli_abort("Códigos comunales deben estar en formato numérico")
   }
 
@@ -24,7 +24,7 @@ as_nombre_comuna <- function(codigos_comunas) {
 
   # del vector de nombres, extraer las posiciones que corresponden con códigos comunales
   nombres_encontrados <- territorios$nombre_comuna[match(
-    codigos_comunas,
+    codigo_comuna,
     territorial::territorios$codigo_comuna
   )]
 
@@ -36,10 +36,10 @@ as_nombre_comuna <- function(codigos_comunas) {
     # )
 
     # si los NA resultantes son distintos a los que vienen
-    if (any(is.na(codigos_comunas) != is.na(nombres_encontrados))) {
+    if (any(is.na(codigo_comuna) != is.na(nombres_encontrados))) {
       # si resulta NA luego de coincidencia, alertar
-      codigos_no_convertidos <- codigos_comunas[which(
-        is.na(nombres_encontrados) & !is.na(codigos_comunas)
+      codigos_no_convertidos <- codigo_comuna[which(
+        is.na(nombres_encontrados) & !is.na(codigo_comuna)
       )]
       texto <- glue::glue_collapse(
         unique(codigos_no_convertidos),

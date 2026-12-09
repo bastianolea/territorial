@@ -4,7 +4,7 @@
 #'
 #' Esta función es útil para imputar datos cuando se cuenta con la región, pero no se tiene información de las comunas, en cuyo caso se podría imputar la capital regional de la región como comuna de reemplazo.
 #'
-#' @param codigos_regiones Códigos regionales en formato numérico, o nombres de regiones (como en [territorial::regiones()])
+#' @param codigo_region Códigos regionales en formato numérico, o nombres de regiones (como en [territorial::regiones()])
 #'
 #' @returns Vector con nombres de comunas capitales regionales
 #' @examples
@@ -15,22 +15,22 @@
 #'
 #' @seealso [capitales_regionales()] para obtener la tabla de capitales regionales, [is_capital_regional()] para confirmar si las comunas son capitales, y [as_nombre_region()] para convertir códigos regionales a nombres de regiones.
 #' @export
-as_capital_regional <- function(codigos_regiones) {
-  if (!is.numeric(codigos_regiones)) {
-    codigos_regiones <- as_codigo_region(codigos_regiones)
+as_capital_regional <- function(codigo_region) {
+  if (!is.numeric(codigo_region)) {
+    codigo_region <- as_codigo_region(codigo_region)
   }
 
   nombres_encontrados <- capitales_regionales()$nombre_comuna[match(
-    codigos_regiones,
+    codigo_region,
     capitales_regionales()$codigo_region
   )]
 
   # si hay NA en resultados
   if (anyNA(nombres_encontrados)) {
     # si los NA resultantes son distintos a los que vienen
-    if (any(is.na(codigos_regiones) != is.na(nombres_encontrados))) {
-      codigos_no_convertidos <- codigos_regiones[which(
-        is.na(nombres_encontrados) & !is.na(codigos_regiones)
+    if (any(is.na(codigo_region) != is.na(nombres_encontrados))) {
+      codigos_no_convertidos <- codigo_region[which(
+        is.na(nombres_encontrados) & !is.na(codigo_region)
       )]
       texto <- glue::glue_collapse(
         unique(codigos_no_convertidos),
