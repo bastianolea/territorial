@@ -116,7 +116,7 @@ limpiar_regiones <- function(
     dplyr::mutate(
       regiones_limpias = stringr::str_remove(
         regiones_limpias,
-        "^region (de|del|de la|de los)?\\s*"
+        "^region (del|de|de la|de los)?\\s*"
       )
     ) |>
     dplyr::mutate(
