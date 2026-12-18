@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## territorial 0.9.19 (2026/12/19)
+
+- Mejoras: cambios de limpieza de textos en
+  [`limpiar_comunas()`](https://bastianolea.github.io/territorial/reference/limpiar_comunas.md)
+
 ## territorial 0.9.18 (2026/12/09)
 
 - Cambios menores: argumentos en singular para funciones `as_x()`
