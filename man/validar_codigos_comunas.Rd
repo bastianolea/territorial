@@ -4,23 +4,29 @@
 \alias{validar_codigos_comunas}
 \title{Validación de calidad de códigos únicos territoriales de comunas de Chile}
 \usage{
-validar_codigos_comunas(codigo_comuna)
+validar_codigos_comunas(datos, variable = NULL)
 }
 \arguments{
-\item{codigo_comuna}{Vector de códigos únicos territoriales de comunas, en formato numérico. Si viene en formato caracter, se convierte.}
+\item{datos}{Dataframe con una columna de códigos de comunas, o vector de códigos de comunas}
+
+\item{variable}{Columna del dataframe con los códigos de comunas (se pasa sin comillas, p.ej. \code{codigo_comuna})}
 }
 \value{
-Vector de códigos comunales intacto (convertido a numérico si originalmente era caracter), con mensajes de diagnóstico si se encuentran problemas de calidad
+Dataframe o vector intacto pero en modo invisible, con mensajes de diagnóstico si se encuentran problemas de calidad
 }
 \description{
-Recibe un vector de códigos únicos territoriales de comunas, y retorna mensajes sobre su calidad. Cada código se clasifica como válido (existe en \link{territorios}), antiguo o desactualizado (corresponde a un código histórico en \link{cut_historicos}) o inválido (no corresponde a ningún código conocido, incluidos los \code{NA}). La función solamente retorna avisos cuando existan problemas, y retorna los códigos tal cual.
+Esta función recibe una variable con códigos únicos territoriales de comunas de un dataframe, o un vector con códigos de comunas, y retorna una evaluación de su calidad. Cada código se clasifica como válido (existe en \link{territorios}), antiguo o desactualizado (corresponde a un código histórico en \link{cut_historicos}) o inválido (no corresponde a ningún código conocido, incluidos los \code{NA}).
 }
 \details{
-Para más información sobre los códigos únicos territoriales, revisa la viñeta \code{vignette("codigos_unicos_territoriales", package = "territorial")}
+Funciona tanto con un dataframe (si la columna se llama \code{codigo_comuna} no es necesario especificarla), o un vector que contenga los códigos de comunas a evaluar. La función solamente retorna avisos cuando existan problemas, y retorna los datos de manera invisible. Para más información sobre los códigos únicos territoriales, revisa la viñeta \code{vignette("codigos_unicos_territoriales", package = "territorial")}
 }
 \examples{
-territorial::validar_codigos_comunas(c(1101, 1102, 8408, 999, NA))
+validar_codigos_comunas(c(1101, 1102, 8408, 999, NA))
 
+territorial::territorios |> validar_codigos_comunas(codigo_comuna)
+
+# si ya existe una columna `codigo_comuna`, puede omitirse el argumento
+territorial::territorios |> validar_codigos_comunas()
 
 }
 \seealso{

@@ -146,13 +146,6 @@ is_nombre_comuna(comunas)
 
 Lo anterior sería equivalente a hacer `comunas %in% territorial::comunas()`. Esto puede servir, por ejemplo, para validar datos en una aplicación Shiny.
 
-También se puede confirmar si los códigos únicos territoriales son válidos:
-
-```{r is_codigo_comuna}
-comunas <- c(1101, 1107, NA, 99999)
-
-is_codigo_comuna(comunas)
-```
 
 ### Revisar presencia de comunas en una tabla
 
@@ -229,7 +222,40 @@ datos |>
 
 Con esta estragegia simplemente ignoramos los nombres de comunas que venían en la base, y usamos solamente los códigos comunales para reconstruir los nombres, evitando incertidumbre.
 
-### Obtener códigos únicos territoriales a partir de nombres de comunas
+
+### Validación de códigos de comunas
+
+Sin embargo, también es posible que una base de datos venga con códigos únicos territoriales erróneos o desactualizados. Podemos confirmar si los códigos únicos territoriales son válidos:
+
+```{r is_codigo_comuna}
+comunas <- c(1101, 1107, NA, 99999)
+
+is_codigo_comuna(comunas)
+```
+
+Para una validación más completa de los códigos de comuna, existe `validar_codigos_comunas()`. Por ejemplo:
+
+```{r}
+datos <- tribble(
+  ~nombre_comuna, ~codigo_comuna,
+  "Coihueco",     99,
+  "Ovalle",       4301,  
+  "Huara",        1404, 
+  "Olmué",        5507
+)
+```
+
+Aplicamos `validar_codigos_comunas()` para recibir un diagnóstico de la calidad de los códigos únicos territoriales comunales: 
+
+```{r}
+datos |> 
+  validar_codigos_comunas()
+```
+
+Los mensajes incluyen los códigos válidos, los incorrectos, y los desactualizados o antiguos. Para más información, revisa la viñeta: `vignette("codigos_unicos_territoriales", package = "territorial")`
+
+
+### Obtener códigos de comunas a partir de nombres
 Si tenemos nombres de comunas, pero sin códigos únicos territoriales, podemos usar `as_codigo_comuna()` para crear los códigos únicos territoriales a partir de los nombres de comunas:
 
 ```{r datos_as_codigo_comuna}

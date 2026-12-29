@@ -1,7 +1,7 @@
 # territorial 0.9.20 (2026/12/29)
-- redactar_comunas
-- validar_
-Mejoras: viñera de cut
+- Mejoras: viñeta de códigos únicos territoriales (`vignette("comunas_provincias_regiones")`) para explicar el tema de los códigos únicos territoriales antiguos y cómo convertirlos/actualizarlos.
+- Nueva función: `validar_codigos_comunas()`, similar a `validar_comunas()`, que emite mensajes indicando qué códigos tienen problemas y cómo resolverlos.
+- Nueva función: `codigos_comunas_antiguos()`, similar a `codigos_comunas()`, entrega un vector con los CUT desactualizados
 
 # territorial 0.9.19 (2026/12/19)
 - Mejoras: cambios de limpieza de textos en `limpiar_comunas()`

@@ -207,6 +207,7 @@ Otras funciones sirven para agregar información territorial a tus datos, o para
 - `buscar_comuna()`: busca comunas por similitud de nombre en cualquier tabla con una columna de comunas, útil para detectar y solucionar problemas en fuentes externas
 - `obtener_comunas()`: obtiene los nombres de las comunas de una o más regiones, a partir de códigos o nombres de región
 - `ubicar_comunas()`: entrega la región o provincia (según el argumento `nivel`) donde se ubica cada comuna, a partir de códigos o nombres de comunas
+- `actualizar_codigo_comuna()`: si trabajas con datos antiguos, te permite actualizar los códigos únicos territoriales desactualizados a sus versiones actuales
 
 ---
 

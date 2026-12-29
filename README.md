@@ -431,6 +431,9 @@ o para adaptar nombres según el contexto:
 - `ubicar_comunas()`: entrega la región o provincia (según el argumento
   `nivel`) donde se ubica cada comuna, a partir de códigos o nombres de
   comunas
+- `actualizar_codigo_comuna()`: si trabajas con datos antiguos, te
+  permite actualizar los códigos únicos territoriales desactualizados a
+  sus versiones actuales
 
 ------------------------------------------------------------------------
 
