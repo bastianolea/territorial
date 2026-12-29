@@ -109,6 +109,112 @@ territorial::territorios |>
     6          1404 Huara                       14 Tamarugal
     7          1405 Pica                        14 Tamarugal       
 
+## Códigos Únicos Territoriales obsoletos
+
+A medida que se han ido creando regiones, provincias y comunas nuevas,
+éstas adquieren nuevos códigos únicos territoriales (CUT), dejando CUT
+desactualizados. Es posible entonces que encuentres comunas o provincias
+con CUT antiguos, que no van a coincidir con los vigentes.
+
+Por ejemplo, con la **creación de la región de Ñuble** en 2017, la
+región pasó de tener el CUT 8 (por ser parte de Biobío) a tener el CUT
+16 (de la nueva región de Ñuble). Por consiguiente, las comunas de la
+región de Ñuble también cambiaron su CUT: la comuna de San Carlos tenía
+el CUT 8416 en 2010, pero actualmente tiene el CUT 16301.
+
+Otro ejemplo podrían ser las comunas de la actual **provincia de Marga
+Marga**, creada en 2009, que hizo que varias comunas de la región de
+Valparaíso cambiaran su CUT: por ejemplo, Olmué pasó de ser 5507 a ser
+5803.
+
+Puedes ver una lista de comunas que han cambiado sus códigos únicos
+territoriales con la tabla
+[`territorial::cut_historicos`](https://bastianolea.github.io/territorial/reference/cut_historicos.md):
+
+``` r
+
+cut_historicos |> 
+  select(nombre_comuna, codigo_comuna_2017, codigo_comuna_2004) |> 
+  filter(codigo_comuna_2017 != codigo_comuna_2004)
+```
+
+    # A tibble: 46 × 3
+       nombre_comuna codigo_comuna_2017 codigo_comuna_2004
+       <chr>                      <dbl>              <dbl>
+     1 Trehuaco                   16207               8420
+     2 San Nicolás                16305               8419
+     3 San Fabián                 16304               8417
+     4 Ranquil                    16206               8415
+     5 Quirihue                   16201               8414
+     6 Portezuelo                 16205               8412
+     7 Pinto                      16106               8411
+     8 Ñiquén                     16303               8409
+     9 Ninhue                     16204               8408
+    10 Coihueco                   16302               8405
+    # ℹ 36 more rows
+
+### Actualizar códigos únicos territoriales antiguos
+
+Creemos un *dataframe* con los dos ejemplos anteriores de comunas con
+códigos únicos territoriales antiguos:
+
+``` r
+
+comunas <- tribble(
+  ~nombre_comuna, ~codigo_comuna,
+  "San Carlos",    8416,
+  "Olmué",         5507
+)
+```
+
+Ahora revisemos si los códigos únicos territoriales están dentro de los
+actualmente válidos:
+
+``` r
+
+comunas |> 
+  mutate(valido = is_codigo_comuna(codigo_comuna))
+```
+
+    # A tibble: 2 × 3
+      nombre_comuna codigo_comuna valido
+      <chr>                 <dbl> <lgl>
+    1 San Carlos             8416 FALSE
+    2 Olmué                  5507 FALSE 
+
+La función
+[`is_codigo_comuna_antiguo()`](https://bastianolea.github.io/territorial/reference/is_codigo_comuna_antiguo.md)
+nos confirma que efectivamente son códigos comunales desactualizados:
+
+``` r
+
+comunas |> 
+  mutate(antiguo = is_codigo_comuna_antiguo(codigo_comuna))
+```
+
+    # A tibble: 2 × 3
+      nombre_comuna codigo_comuna antiguo
+      <chr>                 <dbl> <lgl>
+    1 San Carlos             8416 TRUE
+    2 Olmué                  5507 TRUE   
+
+En estos casos, podemos usar
+[`actualizar_codigo_comuna()`](https://bastianolea.github.io/territorial/reference/actualizar_codigo_comuna.md)
+para aplicar la corrección automática:
+
+``` r
+
+comunas |> 
+  rename(codigo_comuna_antiguo = codigo_comuna) |> 
+  mutate(codigo_comuna_actual = actualizar_codigo_comuna(codigo_comuna_antiguo))
+```
+
+    # A tibble: 2 × 3
+      nombre_comuna codigo_comuna_antiguo codigo_comuna_actual
+      <chr>                         <dbl>                <dbl>
+    1 San Carlos                     8416                16301
+    2 Olmué                          5507                 5803
+
 ## Referencias
 
 - [Decreto Exento N° 1.115 del Ministerio del Interior y Seguridad

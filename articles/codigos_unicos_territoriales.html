@@ -173,7 +173,86 @@
 7          1405 Pica                        14 Tamarugal       </code></pre>
 </div>
 </div>
-</section><section class="level2"><h2 id="referencias">Referencias<a class="anchor" aria-label="anchor" href="#referencias"></a>
+</section><section class="level2"><h2 id="códigos-únicos-territoriales-obsoletos">Códigos Únicos Territoriales obsoletos<a class="anchor" aria-label="anchor" href="#c%C3%B3digos-%C3%BAnicos-territoriales-obsoletos"></a>
+</h2>
+<p>A medida que se han ido creando regiones, provincias y comunas nuevas, éstas adquieren nuevos códigos únicos territoriales (CUT), dejando CUT desactualizados. Es posible entonces que encuentres comunas o provincias con CUT antiguos, que no van a coincidir con los vigentes.</p>
+<p>Por ejemplo, con la <strong>creación de la región de Ñuble</strong> en 2017, la región pasó de tener el CUT 8 (por ser parte de Biobío) a tener el CUT 16 (de la nueva región de Ñuble). Por consiguiente, las comunas de la región de Ñuble también cambiaron su CUT: la comuna de San Carlos tenía el CUT 8416 en 2010, pero actualmente tiene el CUT 16301.</p>
+<p>Otro ejemplo podrían ser las comunas de la actual <strong>provincia de Marga Marga</strong>, creada en 2009, que hizo que varias comunas de la región de Valparaíso cambiaran su CUT: por ejemplo, Olmué pasó de ser 5507 a ser 5803.</p>
+<p>Puedes ver una lista de comunas que han cambiado sus códigos únicos territoriales con la tabla <code><a href="../reference/cut_historicos.html">territorial::cut_historicos</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cut_historicos</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">nombre_comuna</span>, <span class="va">codigo_comuna_2017</span>, <span class="va">codigo_comuna_2004</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">codigo_comuna_2017</span> <span class="op">!=</span> <span class="va">codigo_comuna_2004</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 46 × 3
+   nombre_comuna codigo_comuna_2017 codigo_comuna_2004
+   &lt;chr&gt;                      &lt;dbl&gt;              &lt;dbl&gt;
+ 1 Trehuaco                   16207               8420
+ 2 San Nicolás                16305               8419
+ 3 San Fabián                 16304               8417
+ 4 Ranquil                    16206               8415
+ 5 Quirihue                   16201               8414
+ 6 Portezuelo                 16205               8412
+ 7 Pinto                      16106               8411
+ 8 Ñiquén                     16303               8409
+ 9 Ninhue                     16204               8408
+10 Coihueco                   16302               8405
+# ℹ 36 more rows</code></pre>
+</div>
+</div>
+<section class="level3"><h3 id="actualizar-códigos-únicos-territoriales-antiguos">Actualizar códigos únicos territoriales antiguos<a class="anchor" aria-label="anchor" href="#actualizar-c%C3%B3digos-%C3%BAnicos-territoriales-antiguos"></a>
+</h3>
+<p>Creemos un <em>dataframe</em> con los dos ejemplos anteriores de comunas con códigos únicos territoriales antiguos:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">nombre_comuna</span>, <span class="op">~</span><span class="va">codigo_comuna</span>,</span>
+<span>  <span class="st">"San Carlos"</span>,    <span class="fl">8416</span>,</span>
+<span>  <span class="st">"Olmué"</span>,         <span class="fl">5507</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>Ahora revisemos si los códigos únicos territoriales están dentro de los actualmente válidos:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>valido <span class="op">=</span> <span class="fu"><a href="../reference/is_codigo_comuna.html">is_codigo_comuna</a></span><span class="op">(</span><span class="va">codigo_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  nombre_comuna codigo_comuna valido
+  &lt;chr&gt;                 &lt;dbl&gt; &lt;lgl&gt;
+1 San Carlos             8416 FALSE
+2 Olmué                  5507 FALSE </code></pre>
+</div>
+</div>
+<p>La función <code><a href="../reference/is_codigo_comuna_antiguo.html">is_codigo_comuna_antiguo()</a></code> nos confirma que efectivamente son códigos comunales desactualizados:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>antiguo <span class="op">=</span> <span class="fu"><a href="../reference/is_codigo_comuna_antiguo.html">is_codigo_comuna_antiguo</a></span><span class="op">(</span><span class="va">codigo_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  nombre_comuna codigo_comuna antiguo
+  &lt;chr&gt;                 &lt;dbl&gt; &lt;lgl&gt;
+1 San Carlos             8416 TRUE
+2 Olmué                  5507 TRUE   </code></pre>
+</div>
+</div>
+<p>En estos casos, podemos usar <code><a href="../reference/actualizar_codigo_comuna.html">actualizar_codigo_comuna()</a></code> para aplicar la corrección automática:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>codigo_comuna_antiguo <span class="op">=</span> <span class="va">codigo_comuna</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>codigo_comuna_actual <span class="op">=</span> <span class="fu"><a href="../reference/actualizar_codigo_comuna.html">actualizar_codigo_comuna</a></span><span class="op">(</span><span class="va">codigo_comuna_antiguo</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  nombre_comuna codigo_comuna_antiguo codigo_comuna_actual
+  &lt;chr&gt;                         &lt;dbl&gt;                &lt;dbl&gt;
+1 San Carlos                     8416                16301
+2 Olmué                          5507                 5803</code></pre>
+</div>
+</div>
+</section></section><section class="level2"><h2 id="referencias">Referencias<a class="anchor" aria-label="anchor" href="#referencias"></a>
 </h2>
 <ul>
 <li><a href="https://www.subdere.gov.cl/sites/default/files/documentos/DTO-1115-SEPT_2018.pdf" class="external-link">Decreto Exento N° 1.115 del Ministerio del Interior y Seguridad Pública que actualiza los códigos territoriales</a></li>
