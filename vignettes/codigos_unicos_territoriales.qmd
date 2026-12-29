@@ -50,6 +50,59 @@ territorial::territorios |>
   select(ends_with("comuna"), ends_with("provincia"))
 ```
 
+
+## Códigos Únicos Territoriales obsoletos
+
+A medida que se han ido creando regiones, provincias y comunas nuevas, éstas adquieren nuevos códigos únicos territoriales (CUT), dejando CUT desactualizados. Es posible entonces que encuentres comunas o provincias con CUT antiguos, que no van a coincidir con los vigentes. 
+
+Por ejemplo, con la **creación de la región de Ñuble** en 2017, la región pasó de tener el CUT 8 (por ser parte de Biobío) a tener el CUT 16 (de la nueva región de Ñuble). Por consiguiente, las comunas de la región de Ñuble también cambiaron su CUT: la comuna de San Carlos tenía el CUT 8416 en 2010, pero actualmente tiene el CUT 16301.
+
+Otro ejemplo podrían ser las comunas de la actual **provincia de Marga Marga**, creada en 2009, que hizo que varias comunas de la región de Valparaíso cambiaran su CUT: por ejemplo, Olmué pasó de ser 5507 a ser 5803.
+
+Puedes ver una lista de comunas que han cambiado sus códigos únicos territoriales con la tabla `territorial::cut_historicos`:
+
+```{r}
+cut_historicos |> 
+  select(nombre_comuna, codigo_comuna_2017, codigo_comuna_2004) |> 
+  filter(codigo_comuna_2017 != codigo_comuna_2004)
+```
+
+
+### Actualizar códigos únicos territoriales antiguos
+
+Creemos un _dataframe_ con los dos ejemplos anteriores de comunas con códigos únicos territoriales antiguos:
+
+```{r}
+comunas <- tribble(
+  ~nombre_comuna, ~codigo_comuna,
+  "San Carlos",    8416,
+  "Olmué",         5507
+)
+```
+
+Ahora revisemos si los códigos únicos territoriales están dentro de los actualmente válidos:
+
+```{r}
+comunas |> 
+  mutate(valido = is_codigo_comuna(codigo_comuna))
+```
+
+La función `is_codigo_comuna_antiguo()` nos confirma que efectivamente son códigos comunales desactualizados:
+
+```{r}
+comunas |> 
+  mutate(antiguo = is_codigo_comuna_antiguo(codigo_comuna))
+```
+
+En estos casos, podemos usar `actualizar_codigo_comuna()` para aplicar la corrección automática:
+
+```{r}
+comunas |> 
+  rename(codigo_comuna_antiguo = codigo_comuna) |> 
+  mutate(codigo_comuna_actual = actualizar_codigo_comuna(codigo_comuna_antiguo))
+```
+
+
 ## Referencias
 - [Decreto Exento N° 1.115 del Ministerio del Interior y Seguridad Pública que actualiza los códigos territoriales](https://www.subdere.gov.cl/sites/default/files/documentos/DTO-1115-SEPT_2018.pdf)
 - [Subdere: Códigos Únicos Territoriales - Actualizado al 2018](https://www.subdere.gov.cl/documentacion/códigos-únicos-territoriales-actualizados-al-06-de-septiembre-2018)
