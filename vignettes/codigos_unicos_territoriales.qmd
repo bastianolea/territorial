@@ -11,6 +11,7 @@ vignette: >
 #| label: setup
 #| warning: false
 #| message: false
+
 library(territorial)
 library(dplyr)
 ```
@@ -19,10 +20,10 @@ El Ministerio del Interior de Chile es el organismo encargado de establecer la d
 
 Los códigos únicos territoriales son números que identifican de manera única a las regiones, provincias y comunas de Chile. Son especialmente útiles para poder trabajar con datos territoriales sin tener que estar filtrando constantemente por nombres, que pueden ser largos, difíciles de escirbir, o derechamente incorrectos. Por eso, al trabajar con datos se prefiere operar sobre los códigos únicos territoriales para eliminar posibilidades de error.
 
-El paquete `{territorial}` incluye la tabla de datos `territorios`, que presenta los códigos únicos territoriales de regiones, provincias y comunas, junto a sus nombres oficiales.
+El paquete `territorial` incluye la tabla de datos `territorios`, que presenta los códigos únicos territoriales de regiones, provincias y comunas, junto a sus nombres oficiales.
 
 ## Regiones
-Las **regiones** se identifican con un código entre 1 y 16, siendo 1 Tarapacá, 16 Ñuble, y 13 la Región Metropolitana. 
+Las **regiones** se identifican con un código entre 1 y 16, siendo 1 Tarapacá, 16 Ñuble, y 13 la Región Metropolitana. Dentro de las funciones y tablas de datos del paquete `territorial`, el código regional se identifica como `codigo_region`.
 
 ```{r}
 territorial::territorios |> 
@@ -32,7 +33,7 @@ territorial::territorios |>
 ```
 
 ## Provincias
-Las **provincias** toman el código de la región a la que pertenecen, y le agregan un dígito al final. Por ejemplo, en la Región Metropolitana (región de código 13) existen 6 provincias, siendo la provincia de Santiago la de código 131 (región 13, provincia 1), la provincia Cordillera código 132 (región 13, provincia 2), etc.
+Las **provincias** toman el código de la región a la que pertenecen, y le agregan un dígito al final. Por ejemplo, en la Región Metropolitana (región de código 13) existen 6 provincias, siendo la provincia de Santiago la de código 131 (región 13, provincia 1), la provincia Cordillera código 132 (región 13, provincia 2), etc. 
 
 ```{r}
 territorial::territorios |> 
@@ -49,6 +50,16 @@ territorial::territorios |>
   filter(nombre_region == "Tarapacá") |> 
   select(ends_with("comuna"), ends_with("provincia"))
 ```
+
+Algunas fuentes anteponen ceros a los códigos únicos territoriales, pero a lo largo del paquete `territorial` los CUT se tratan como números, por lo que carecen de un cero al inicio.
+
+Puedes confirmar si el código único territorial de una comuna es válido con la función `is_codigo_comuna()`:
+
+```{r}
+is_codigo_comuna(1101)
+```
+
+Puedes obtener un vector de todos los códigos únicos territoriales de comunas con la función `codigos_comunas()`.
 
 
 ## Códigos Únicos Territoriales obsoletos

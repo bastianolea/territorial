@@ -1,6 +1,9 @@
 #' Actualizar códigos únicos territoriales comunales antiguos o desactualizados
 #'
-#' Función que recibe códigos únicos territoriales desactualizados (confirmar con [territorial::is_codigo_comuna_antiguo()]), y retorna las versiones actualizadas al 2017 (posterior a la creación de la región de Ñuble).
+#' Función que recibe códigos únicos territoriales desactualizados (confirmar con [territorial::is_codigo_comuna_antiguo()]), y retorna las versiones actualizadas al 2017 (posterior a la creación de la región de Ñuble). Se basa en la lista de códigos desactualizados existente en [territorial::cut_historicos].
+#'
+#' Para más información, revisa la viñeta:
+#' \code{vignette("codigos_unicos_territoriales", package = "territorial")}
 #'
 #' @param codigo_comuna Códigos comunales en formato numérico
 #'

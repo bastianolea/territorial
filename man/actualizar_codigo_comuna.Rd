@@ -13,7 +13,11 @@ actualizar_codigo_comuna(codigo_comuna)
 Códigos comunales actualizados correspondientes a los desactualizados entregados. Si los códigos entregados no son antiguos, se mantienen sin cambios.
 }
 \description{
-Función que recibe códigos únicos territoriales desactualizados (confirmar con \code{\link[=is_codigo_comuna_antiguo]{is_codigo_comuna_antiguo()}}), y retorna las versiones actualizadas al 2017 (posterior a la creación de la región de Ñuble).
+Función que recibe códigos únicos territoriales desactualizados (confirmar con \code{\link[=is_codigo_comuna_antiguo]{is_codigo_comuna_antiguo()}}), y retorna las versiones actualizadas al 2017 (posterior a la creación de la región de Ñuble). Se basa en la lista de códigos desactualizados existente en \link{cut_historicos}.
+}
+\details{
+Para más información, revisa la viñeta:
+\code{vignette("codigos_unicos_territoriales", package = "territorial")}
 }
 \examples{
 actualizar_codigo_comuna(8408)

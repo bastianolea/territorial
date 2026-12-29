@@ -1,3 +1,8 @@
+# territorial 0.9.20 (2026/12/29)
+- redactar_comunas
+- validar_
+Mejoras: viñera de cut
+
 # territorial 0.9.19 (2026/12/19)
 - Mejoras: cambios de limpieza de textos en `limpiar_comunas()`
 

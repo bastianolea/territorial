@@ -12,7 +12,7 @@
 #' @examples
 #' redactar_comunas(c("Paine", "Isla de Maipo", "Pirque"))
 redactar_comunas <- function(nombre_comuna, largo = 10) {
-  comunas_unicas <- unique(nombre_comuna)
+  comunas_unicas <- unique(nombre_comuna[!is.na(nombre_comuna)])
   # comunas_unicas <- comunas()[10:19]
   n_comunas <- length(comunas_unicas)
 

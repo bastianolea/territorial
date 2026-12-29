@@ -12,6 +12,10 @@ Vector de códigos de comunas de Chile
 \description{
 Vector numérico que contiene los códigos únicos territoriales de las 346 comunas de Chile, tal como aparecen en la tabla \link{territorios}.
 }
+\details{
+Para más información, revisa la viñeta:
+\code{vignette("codigos_unicos_territoriales", package = "territorial")}
+}
 \examples{
 codigos_comunas()
 

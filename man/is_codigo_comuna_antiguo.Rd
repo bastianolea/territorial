@@ -13,7 +13,11 @@ is_codigo_comuna_antiguo(codigo_comuna)
 Retorna TRUE o FALSE si es o no es un código único territorial antiguo (ver \link{cut_historicos})
 }
 \description{
-Evaluar si un código único territorial comunal es antiguo o desactualizado
+A partir de un vector de códigos únicos territoriales de comunas, retorna TRUE o FALSE si corresponde con la lista de códigos desactualizados existente en \link{cut_historicos}.
+}
+\details{
+Para más información, revisa la viñeta:
+\code{vignette("codigos_unicos_territoriales", package = "territorial")}
 }
 \examples{
 is_codigo_comuna_antiguo(8408)
