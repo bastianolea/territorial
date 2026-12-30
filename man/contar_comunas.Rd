@@ -4,14 +4,14 @@
 \alias{contar_comunas}
 \title{Conteo de comunas disponibles, indicando las faltantes}
 \usage{
-contar_comunas(datos, variable = NULL, largo = 30)
+contar_comunas(datos, variable = NULL, largo = 10)
 }
 \arguments{
-\item{datos}{Dataframe con una columna de nombre de comunas, o vector de nombres de comunas}
+\item{datos}{Tabla de datos con una columna de nombre de comunas, o vector de nombres de comunas}
 
 \item{variable}{Columna del dataframe con los nombres de comunas (se pasa sin comillas, p.ej. \code{comuna})}
 
-\item{largo}{Si faltan comunas en los datos, enumera esta cantidad de comunas. Por defecto son 30, y el argumento se pasa a \code{\link[=redactar_comunas]{redactar_comunas()}}.}
+\item{largo}{Si faltan comunas en los datos, enumera esta cantidad de comunas. Por defecto son 10, y el argumento se pasa a \code{\link[=redactar_comunas]{redactar_comunas()}}.}
 }
 \value{
 Mensajes de conteo de comunas, y el valor del conteo.
@@ -24,7 +24,7 @@ Sirve para revisar rápidamente que los datos abarquen todos los territorios del
 }
 \examples{
 territorios |>
-  dplyr::slice_sample(n = 300) |>
+  dplyr::slice_sample(n = 200) |>
   contar_comunas()
 }
 \seealso{

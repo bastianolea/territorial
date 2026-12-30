@@ -4,9 +4,9 @@
 #'
 #' Sirve para revisar rápidamente que los datos abarquen todos los territorios del país, o indicar si faltan algunos.
 #'
-#' @param datos Dataframe con una columna de nombre de comunas, o vector de nombres de comunas
+#' @param datos Tabla de datos con una columna de nombre de comunas, o vector de nombres de comunas
 #' @param variable Columna del dataframe con los nombres de comunas (se pasa sin comillas, p.ej. `comuna`)
-#' @param largo Si faltan comunas en los datos, enumera esta cantidad de comunas. Por defecto son 30, y el argumento se pasa a [territorial::redactar_comunas()].
+#' @param largo Si faltan comunas en los datos, enumera esta cantidad de comunas. Por defecto son 10, y el argumento se pasa a [territorial::redactar_comunas()].
 #'
 #' @returns Mensajes de conteo de comunas, y el valor del conteo.
 #' @seealso [validar_comunas()] y [limpiar_comunas()] para revisar y corregir los nombres de comunas, y [obtener_comunas()] para obtener las comunas de una región.
@@ -14,12 +14,12 @@
 #'
 #' @examples
 #' territorios |>
-#'   dplyr::slice_sample(n = 300) |>
+#'   dplyr::slice_sample(n = 200) |>
 #'   contar_comunas()
 contar_comunas <- function(
   datos,
   variable = NULL,
-  largo = 30
+  largo = 10
 ) {
   # la función funciona con tablas o vectores, y con especificar la columna o sin especificarla (se asume que es `nombre_comuna`)
   # si es una tabla, extraer columna como vector
@@ -71,14 +71,14 @@ contar_comunas <- function(
   } else if (n_comunas == 346) {
     cli::cli_alert_success("La cantidad de comunas es correcta!")
   } else if (n_comunas > 346) {
-    cli::cli_warn(
+    cli::cli_alert_danger(
       "La cantidad de comunas es anómala, revísalas con {.fn territorial::validar_comunas}"
     )
   } else if (n_comunas < 345) {
     faltantes <- comunas()[!comunas() %in% presentes]
     n_faltantes <- length(faltantes)
 
-    cli::cli_warn(
+    cli::cli_alert_danger(
       "La cantidad de comunas es anómala: hay {n_comunas}, pero deberían ser 346. Revísalas con {.fn territorial::validar_comunas}"
     )
 
@@ -86,7 +86,7 @@ contar_comunas <- function(
       "Las comunas faltantes son: {redactar_comunas(faltantes, largo = largo)}"
     )
   } else {
-    cli::cli_warn(
+    cli::cli_alert_danger(
       "La cantidad de comunas es menor a la esperable (345 o 346)"
     )
   }

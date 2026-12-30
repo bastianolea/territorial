@@ -106,7 +106,7 @@ test_that("revisar comunas con más de 346 comunas únicas", {
 
 test_that("revisar comunas indicando cuáles faltan", {
   withr::local_seed(7319)
-  expect_warning(
+  expect_message(
     territorios |>
       dplyr::slice_sample(n = 10) |>
       contar_comunas()
@@ -119,19 +119,21 @@ test_that("revisar comunas indicando cuáles faltan", {
 #'   contar_comunas()
 
 test_that("contar_comunas advierte si faltan comunas", {
-  expect_warning(
-    suppressMessages(contar_comunas(comunas()[1:300])),
+  expect_message(
+    contar_comunas(comunas()[1:300]),
     "anómala"
-  )
+  ) |>
+    suppressMessages()
 })
 
 test_that("contar_comunas advierte si hay comunas de más", {
   comunas_de_mas <- c(comunas(), paste("comuna inventada", 1:5))
 
-  expect_warning(
-    suppressMessages(contar_comunas(comunas_de_mas)),
+  expect_message(
+    contar_comunas(comunas_de_mas),
     "anómala"
-  )
+  ) |>
+    suppressMessages()
 })
 
 test_that("contar_comunas retorna la cantidad de comunas de forma invisible", {

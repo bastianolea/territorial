@@ -60,6 +60,7 @@ reference:
   - starts_with("as_")
   - starts_with("ordenar_")
   - starts_with("ubicar_")
+  - starts_with("confirmar_")
   - contextualizar
   - starts_with("actualizar_")
 - title: Complementar nombres de territorios

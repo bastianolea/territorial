@@ -1,3 +1,6 @@
+# territorial 0.9.21 (2026/12/30)
+- Nueva función: `confirmar_comunas()`, que compara una columna de códigos comunales con una columna de nombres de comuna y avisa si hay casos donde no coinciden. Sirve para validar la concordancia de ambas columnas, por si se sospecha que podrían venir valores aparentemente correctos pero que son comparativamente incorrectos.
+
 # territorial 0.9.20 (2026/12/29)
 - Mejoras: viñeta de códigos únicos territoriales (`vignette("comunas_provincias_regiones")`) para explicar el tema de los códigos únicos territoriales antiguos y cómo convertirlos/actualizarlos.
 - Nueva función: `validar_codigos_comunas()`, similar a `validar_comunas()`, que emite mensajes indicando qué códigos tienen problemas y cómo resolverlos.

@@ -147,7 +147,7 @@ is_nombre_comuna(comunas)
 Lo anterior sería equivalente a hacer `comunas %in% territorial::comunas()`. Esto puede servir, por ejemplo, para validar datos en una aplicación Shiny.
 
 
-### Revisar presencia de comunas en una tabla
+### Revisar presencia de comunas
 
 Otro caso de validación de datos territoriales puede ser cuando nos encontramos con una tabla que tiene muchas observaciones, y queremos confirmar si tiene casos para todas las comunas del país, o bien, si hay comunas que están faltantes entre sus datos.
 
@@ -187,6 +187,31 @@ Si dentro de esa tabla con comunas quieres confirmar si existe una en específic
 base |> 
   buscar_comuna("Alto")
 ```
+
+
+### Confirmar si nombres de comunas se corresponden con códigos comunales
+
+Puede ocurrir que a primera vista los datos sean correctos, pero que existan observaciones incorrectas: por ejemplo, un nombre de comuna válido pero que tiene asignado un código comunal que no le corresponde, o viceversa.
+
+Para validar la consistencia de ambas variables a la vez, usamos `confirmar_comunas()`:
+
+```{r}
+datos <- tribble(
+  ~codigo_comuna, ~nombre_comuna,
+  13101,          "Santiago",
+  13102,          "Cerrillos", 
+  13103,          "Cerro Navia",
+  13104,          "Futaleufú" # dato inconsistente
+)
+```
+
+En este caso, la cuarta observación es una comuna válida, pero el código comunal la delata como incorrecta:
+
+```{r}
+datos |> 
+  confirmar_comunas()
+```
+
 
 ### Crear nombres de comunas a partir de códigos únicos territoriales
 
