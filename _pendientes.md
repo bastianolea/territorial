@@ -1,9 +1,9 @@
-- [ ] no me gusta que diga `regiones_sucias` en la viñeta principal
+- [x] no me gusta que diga `regiones_sucias` en la viñeta principal
 - [x] ubicar_comunas(nivel = "Provincia")
 - [ ] falta limpiar_provincias()
 - [ ] agregar funciones de provincias a readme y primeros pasos
 - [ ] limpiar_regiones es igual a limpiar_comunas, podría separarse en funciones
-- [ ] `validar_codigos_comunas` usando `is_codigo_comuna()` o como `filter(codigo_comuna %in% codigos_comunas())`
+- [x] `validar_codigos_comunas` usando `is_codigo_comuna()` o como `filter(codigo_comuna %in% codigos_comunas())`
 
 - [ ] funciones as_ también deberían convertir? Por ejemplo una provincia as_region, o una comuna as_provincia?!?!?!
 

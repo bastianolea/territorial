@@ -3,7 +3,7 @@
 \docType{data}
 \name{cut_historicos}
 \alias{cut_historicos}
-\title{Códigos únicos territoriales históricos}
+\title{Tabla de códigos comunales históricos}
 \format{
 Un data frame con 345 filas y 5 columnas:
 \describe{

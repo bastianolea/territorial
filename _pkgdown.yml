@@ -46,6 +46,7 @@ reference:
   - clasificacion
   - capitales_regionales
   - cut_historicos
+  - codigos_comunas_antiguos
 - title: Validación de datos territoriales
   desc: Funciones que permiten probar la calidad de los datos territoriales
   contents:
