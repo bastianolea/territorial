@@ -53,8 +53,9 @@ clasificar regiones por zona (norte, centro, sur)
 
 convertir códigos DEIS a comunas
 
-`confirmar_comunas()` = comparar si los códigos comunales corresponden
-con los nombres de comuna
+[`confirmar_comunas()`](https://bastianolea.github.io/territorial/reference/confirmar_comunas.md)
+= comparar si los códigos comunales corresponden con los nombres de
+comuna
 
 ## Cambios
 
@@ -174,8 +175,9 @@ limpios o CUT - \[x\]
 minúscula/mayúscula es igual a la entregada - \[ \]
 `is_isla()`/`is_continental()`? detectar comunas específicas con
 características particulares - \[ \] `revisar_comunas()` cuántas comunas
-únicas incluye, y si todas son válidas - \[ \] `confirmar_comunas()` =
-función que compare si los códigos comunales corresponden con los
+únicas incluye, y si todas son válidas - \[ \]
+[`confirmar_comunas()`](https://bastianolea.github.io/territorial/reference/confirmar_comunas.md)
+= función que compare si los códigos comunales corresponden con los
 nombres de comuna existentes???
 
 Funciones para corregir - \[x\]

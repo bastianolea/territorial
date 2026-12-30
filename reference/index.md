@@ -21,12 +21,17 @@ Funciones y tablas que entregan datos de uso territorial
 - [`capitales_regionales()`](https://bastianolea.github.io/territorial/reference/capitales_regionales.md)
   : Capitales regionales de Chile
 - [`cut_historicos`](https://bastianolea.github.io/territorial/reference/cut_historicos.md)
-  : Códigos únicos territoriales históricos
+  : Tabla de códigos comunales históricos
+- [`codigos_comunas_antiguos()`](https://bastianolea.github.io/territorial/reference/codigos_comunas_antiguos.md)
+  : Códigos antiguos o históricos de comunas de Chile
 
 ## Validación de datos territoriales
 
 Funciones que permiten probar la calidad de los datos territoriales
 
+- [`validar_codigos_comunas()`](https://bastianolea.github.io/territorial/reference/validar_codigos_comunas.md)
+  : Validación de calidad de códigos únicos territoriales de comunas de
+  Chile
 - [`validar_comunas()`](https://bastianolea.github.io/territorial/reference/validar_comunas.md)
   : Validación de calidad de nombres de comunas de Chile
 - [`validar_regiones()`](https://bastianolea.github.io/territorial/reference/validar_regiones.md)
@@ -83,6 +88,8 @@ ordenarlos, etc.
   : Ubicar localidades en la comuna que les corresponde
 - [`ubicar_provincias()`](https://bastianolea.github.io/territorial/reference/ubicar_provincias.md)
   : Ubicar provincias en la región que les corresponde
+- [`confirmar_comunas()`](https://bastianolea.github.io/territorial/reference/confirmar_comunas.md)
+  : Confirmar que códigos de comuna corresponden con nombres y viceversa
 - [`contextualizar()`](https://bastianolea.github.io/territorial/reference/contextualizar.md)
   : Contextualizar datos de nivel comunal con variables territoriales
 - [`actualizar_codigo_comuna()`](https://bastianolea.github.io/territorial/reference/actualizar_codigo_comuna.md)

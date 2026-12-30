@@ -10,15 +10,15 @@ dependiendo de esta cantidad: si es correcta (345 o 346), si es menor
 ## Uso
 
 ``` r
-contar_comunas(datos, variable = NULL, largo = 30)
+contar_comunas(datos, variable = NULL, largo = 10)
 ```
 
 ## Argumentos
 
 - datos:
 
-  Dataframe con una columna de nombre de comunas, o vector de nombres de
-  comunas
+  Tabla de datos con una columna de nombre de comunas, o vector de
+  nombres de comunas
 
 - variable:
 
@@ -28,7 +28,7 @@ contar_comunas(datos, variable = NULL, largo = 30)
 - largo:
 
   Si faltan comunas en los datos, enumera esta cantidad de comunas. Por
-  defecto son 30, y el argumento se pasa a
+  defecto son 10, y el argumento se pasa a
   [`redactar_comunas()`](https://bastianolea.github.io/territorial/reference/redactar_comunas.md).
 
 ## Valor
@@ -53,10 +53,9 @@ para obtener las comunas de una región.
 
 ``` r
 territorios |>
-  dplyr::slice_sample(n = 300) |>
+  dplyr::slice_sample(n = 200) |>
   contar_comunas()
-#> ℹ Cantidad de comunas únicas: 300
-#> Warning: La cantidad de comunas es anómala: hay 300, pero deberían ser 346. Revísalas
-#> con `territorial::validar_comunas()`
-#> → Las comunas faltantes son: Arica, Camarones, Colchane, La Serena, Illapel, Los Vilos, Algarrobo, Limache, Olmué, Conchalí, Lo Prado, Pedro Aguirre Cerda, Puente Alto, San Bernardo, Buin, Calera de Tango, María Pinto, San Pedro, Codegua, Coinco, Las Cabras, Quinta de Tilcoco, Pichilemu, Paredones, Curicó, Longaví, Ránquil, Hualqui, Cañete, Curanilahue y 16 comunas más
+#> ℹ Cantidad de comunas únicas: 200
+#> ✖ La cantidad de comunas es anómala: hay 200, pero deberían ser 346. Revísalas con `territorial::validar_comunas()`
+#> → Las comunas faltantes son: Arica, Camarones, Alto Hospicio, Camiña, Colchane, Sierra Gorda, San Pedro de Atacama, María Elena, Copiapó, Alto del Carmen y 136 comunas más
 ```

@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">territorial</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Cambiar la navegación">
@@ -120,10 +120,10 @@
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"bastianolea/territorial"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="usando-territorial">Usando <code>{territorial}</code>
+<h2 id="usando-territorial">Usando <code>territorial</code>
 <a class="anchor" aria-label="anchor" href="#usando-territorial"></a>
 </h2>
-<p>Como su nombre lo dice, <a href="https://bastianolea.github.io/territorial">territorial</a> entrega herramientas para trabajar con datos territoriales de Chile, entendidos como datos tabulares cuyas observaciones correspondan a comunas o regiones del país.</p>
+<p>Como su nombre lo dice, <code>territorial</code> entrega herramientas para trabajar con datos territoriales de Chile, entendidos como datos tabulares cuyas observaciones correspondan a comunas o regiones del país.</p>
 <p>La premisa del paquete es que tenemos una <a href="https://bastianolea.github.io/territorial/articles/comunas_provincias_regiones.html">tabla principal</a>, <code><a href="reference/territorios.html">territorial::territorios</a></code>, que contiene los nombres oficiales y los códigos únicos territoriales de todas las regiones, provincias y comunas de Chile.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bastianolea.github.io/territorial">territorial</a></span><span class="op">)</span></span>
@@ -393,6 +393,8 @@
 <code><a href="reference/obtener_comunas.html">obtener_comunas()</a></code>: obtiene los nombres de las comunas de una o más regiones, a partir de códigos o nombres de región</li>
 <li>
 <code><a href="reference/ubicar_comunas.html">ubicar_comunas()</a></code>: entrega la región o provincia (según el argumento <code>nivel</code>) donde se ubica cada comuna, a partir de códigos o nombres de comunas</li>
+<li>
+<code><a href="reference/actualizar_codigo_comuna.html">actualizar_codigo_comuna()</a></code>: si trabajas con datos antiguos, te permite actualizar los códigos únicos territoriales desactualizados a sus versiones actuales</li>
 </ul>
 <hr>
 <p>Estas son algunas de las funciones principales, pero existen muchas más que facilitan el trabajo con datos comunales y regionales de Chile: revisa la <a href="https://bastianolea.github.io/territorial/articles/territorial.html">viñeta de primeros pasos</a> para ejemplos, <a href="https://bastianolea.github.io/territorial/reference/index.html">el índice del paquete</a>, o alguno de los <a href="https://bastianolea.github.io/territorial/articles/ejemplo_rsh.html">ejemplos con datos reales</a> en la sección de artículos.</p>

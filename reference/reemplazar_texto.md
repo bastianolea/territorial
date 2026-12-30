@@ -38,5 +38,5 @@ para otras formas de ensuciar texto, útiles para probar
 
 ``` r
 territorial:::reemplazar_texto(c("mapache", "lindo"), porcentaje = 0.3)
-#> [1] "qGpache" "Bindo"  
+#> [1] "mzpachh" "lindp"  
 ```

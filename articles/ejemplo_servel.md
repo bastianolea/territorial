@@ -245,9 +245,9 @@ servel_limpio |>
   validar_regiones(region)
 ```
 
-    Warning: Mayúsculas: 12091 casos de regiones escritas en mayúsculas
+    ℹ Mayúsculas: 12091 casos de regiones escritas en mayúsculas
 
-    Warning: Ortografía: 3205 casos de regiones escritas sin tilde
+    ℹ Ortografía: 3205 casos de regiones escritas sin tilde
 
     ✖ Validación de regiones: se encontraron 15296 problemas con las regiones!
 

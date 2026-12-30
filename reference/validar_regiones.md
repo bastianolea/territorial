@@ -42,10 +42,10 @@ usa
 
 ``` r
 validar_regiones(c("los lagos", "nuble", "OHIGGINS"))
-#> Warning: Mayúsculas: 1 caso de regiones escritas en mayúsculas
-#> Warning: Mayúsculas: 2 casos de regiones escritas en minúsculas
-#> Warning: Ortografía: 1 caso de la Región de Ñuble escrita sin eñe
-#> Warning: Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo (')
+#> ℹ Mayúsculas: 1 caso de regiones escritas en mayúsculas
+#> ℹ Mayúsculas: 2 casos de regiones escritas en minúsculas
+#> ℹ Ortografía: 1 caso de la Región de Ñuble escrita sin eñe
+#> ℹ Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo (')
 #> ✖ Validación de regiones: se encontraron 5 problemas con las regiones!
 
 territorial::territorios |>

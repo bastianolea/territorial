@@ -36,9 +36,9 @@ library(territorial)
 sample(comunas(), 12)
 ```
 
-     [1] "Retiro"          "Caldera"         "San Esteban"     "Paihuano"
-     [5] "O'Higgins"       "Padre Las Casas" "Chimbarongo"     "Lago Ranco"
-     [9] "Constitución"    "Longaví"         "San Ramón"       "Las Cabras"     
+     [1] "Peralillo"        "La Reina"         "Río Bueno"        "Juan Fernández"
+     [5] "Torres del Paine" "Negrete"          "Chillán"          "Petorca"
+     [9] "La Cisterna"      "Saavedra"         "Chonchi"          "Quirihue"        
 
 Del mismo modo,
 [`codigos_comunas()`](https://bastianolea.github.io/territorial/reference/codigos_comunas.md)
@@ -50,7 +50,7 @@ válidos:
 sample(codigos_comunas(), 12)
 ```
 
-     [1]  3103  6304 16105 12301 10101  4303 12401  6113  1404 10109  6309 13121
+     [1]  9119  9115 11203  1401 10404  6204 16107  1402 13602  8111 11401 10302
 
 ### Tabla de comunas, provincias y regiones de Chile
 
@@ -314,19 +314,7 @@ Lo anterior sería equivalente a hacer
 `comunas %in% territorial::comunas()`. Esto puede servir, por ejemplo,
 para validar datos en una aplicación Shiny.
 
-También se puede confirmar si los códigos únicos territoriales son
-válidos:
-
-``` r
-
-comunas <- c(1101, 1107, NA, 99999)
-
-is_codigo_comuna(comunas)
-```
-
-    [1]  TRUE  TRUE FALSE FALSE
-
-### Revisar presencia de comunas en una tabla
+### Revisar presencia de comunas
 
 Otro caso de validación de datos territoriales puede ser cuando nos
 encontramos con una tabla que tiene muchas observaciones, y queremos
@@ -355,18 +343,18 @@ base
 ```
 
     # A tibble: 972 × 4
-       nombre_comuna    codigo_comuna name     value
-       <chr>                    <dbl> <chr>    <dbl>
-     1 Yerbas Buenas             7408 c     0.000366
-     2 Queilén                  10207 a     0.00113
-     3 Diego de Almagro          3202 c     0.00283
-     4 Quilicura                13125 a     0.00369
-     5 San Clemente              7109 b     0.00377
-     6 Alhué                    13502 a     0.00427
-     7 Aysén                    11201 c     0.00459
-     8 Cerro Navia              13103 a     0.00546
-     9 Olmué                     5803 c     0.00926
-    10 Río Verde                12103 c     0.0119
+       nombre_comuna codigo_comuna name       value
+       <chr>                 <dbl> <chr>      <dbl>
+     1 Rengo                  6115 b     0.00000731
+     2 El Tabo                5605 b     0.000222
+     3 Río Negro             10305 b     0.00154
+     4 Lago Verde            11102 a     0.00251
+     5 Chanco                 7202 c     0.00300
+     6 Futrono               14202 b     0.00372
+     7 Petorca                5404 a     0.00436
+     8 Alto Hospicio          1107 c     0.00531
+     9 Villa Alegre           7407 a     0.00697
+    10 Primavera             12302 a     0.00776
     # ℹ 962 more rows
 
 Esta tabla tiene 972 filas, ¿cómo confirmar si existen datos para todas
@@ -381,10 +369,9 @@ base |>
 
     ℹ Cantidad de comunas únicas: 324
 
-    Warning: La cantidad de comunas es anómala: hay 324, pero deberían ser 346. Revísalas
-    con `territorial::validar_comunas()`
+    ✖ La cantidad de comunas es anómala: hay 324, pero deberían ser 346. Revísalas con `territorial::validar_comunas()`
 
-    → Las comunas faltantes son: El Quisco, Llaillay, Peñalolén, Quinta Normal, Isla de Maipo, Machalí, Paredones, Santa Cruz, Río Claro, Portezuelo, Trehuaco, Concepción, Los Álamos, Santa Bárbara, Loncoche, Máfil, Curaco de Vélez, Futaleufú, Coyhaique, Cabo de Hornos, Timaukel y Torres del Paine
+    → Las comunas faltantes son: Arica, Alto del Carmen, Punitaqui, Río Hurtado, Calle Larga, Catemu, Putaendo, Estación Central, La Granja, La Reina y 12 comunas más
 
 La función
 [`contar_comunas()`](https://bastianolea.github.io/territorial/reference/contar_comunas.md)
@@ -402,19 +389,53 @@ base |>
   buscar_comuna("Alto")
 ```
 
-    ! Se encontraron 30 resultados, mostrando sólo 6.
+    ! Se encontraron 27 resultados, mostrando sólo 6.
 
-    ℹ Los resultados más cercanos al término `Alto` son: Alto del Carmen, Alto Hospicio, Alto Biobío y Puente Alto
+    ℹ Los resultados más cercanos al término `Alto` son: Alto Hospicio, Alto Biobío y Puente Alto
 
     # A tibble: 6 × 5
-      nombre_comuna   codigo_comuna name  value puntaje
-      <chr>                   <dbl> <chr> <dbl>   <dbl>
-    1 Alto del Carmen          3302 a     0.215       1
-    2 Alto Hospicio            1107 b     0.314       1
-    3 Alto Biobío              8314 c     0.549       1
-    4 Puente Alto             13201 b     0.561       1
-    5 Puente Alto             13201 a     0.591       1
-    6 Alto Biobío              8314 b     0.659       1
+      nombre_comuna codigo_comuna name    value puntaje
+      <chr>                 <dbl> <chr>   <dbl>   <dbl>
+    1 Alto Hospicio          1107 c     0.00531       1
+    2 Alto Hospicio          1107 a     0.236         1
+    3 Alto Hospicio          1107 b     0.376         1
+    4 Alto Biobío            8314 a     0.420         1
+    5 Puente Alto           13201 c     0.499         1
+    6 Puente Alto           13201 b     0.570         1
+
+### Confirmar si nombres de comunas se corresponden con códigos comunales
+
+Puede ocurrir que a primera vista los datos sean correctos, pero que
+existan observaciones incorrectas: por ejemplo, un nombre de comuna
+válido pero que tiene asignado un código comunal que no le corresponde,
+o viceversa.
+
+Para validar la consistencia de ambas variables a la vez, usamos
+[`confirmar_comunas()`](https://bastianolea.github.io/territorial/reference/confirmar_comunas.md):
+
+``` r
+
+datos <- tribble(
+  ~codigo_comuna, ~nombre_comuna,
+  13101,          "Santiago",
+  13102,          "Cerrillos", 
+  13103,          "Cerro Navia",
+  13104,          "Futaleufú" # dato inconsistente
+)
+```
+
+En este caso, la cuarta observación es una comuna válida, pero el código
+comunal la delata como incorrecta:
+
+``` r
+
+datos |> 
+  confirmar_comunas()
+```
+
+    ✖ Confirmación de comunas: se detectó 1 comuna discrepante con respecto a su código comunal: Futaleufú (13104)
+
+    ! Dependiendo de la confiabilidad de los datos, usar `territorial::limpiar_comunas()` y/o `territorial::validar_codigos_comunas()` para planificar su limpieza.
 
 ### Crear nombres de comunas a partir de códigos únicos territoriales
 
@@ -489,7 +510,60 @@ Con esta estragegia simplemente ignoramos los nombres de comunas que
 venían en la base, y usamos solamente los códigos comunales para
 reconstruir los nombres, evitando incertidumbre.
 
-### Obtener códigos únicos territoriales a partir de nombres de comunas
+### Validación de códigos de comunas
+
+Sin embargo, también es posible que una base de datos venga con códigos
+únicos territoriales erróneos o desactualizados. Podemos confirmar si
+los códigos únicos territoriales son válidos:
+
+``` r
+
+comunas <- c(1101, 1107, NA, 99999)
+
+is_codigo_comuna(comunas)
+```
+
+    [1]  TRUE  TRUE FALSE FALSE
+
+Para una validación más completa de los códigos de comuna, existe
+[`validar_codigos_comunas()`](https://bastianolea.github.io/territorial/reference/validar_codigos_comunas.md).
+Por ejemplo:
+
+``` r
+
+datos <- tribble(
+  ~nombre_comuna, ~codigo_comuna,
+  "Coihueco",     99,
+  "Ovalle",       4301,  
+  "Huara",        1404, 
+  "Olmué",        5507
+)
+```
+
+Aplicamos
+[`validar_codigos_comunas()`](https://bastianolea.github.io/territorial/reference/validar_codigos_comunas.md)
+para recibir un diagnóstico de la calidad de los códigos únicos
+territoriales comunales:
+
+``` r
+
+datos |> 
+  validar_codigos_comunas()
+```
+
+    ✔ De los 4 códigos comunales, 2 son válidos: 4301 y 1404.
+
+    ! De los 4 códigos comunales, 1 es antiguo o desactualizado: 5507.
+    Usa `territorial::actualizar_codigo_comuna()` para corregirlos.
+
+    ! De los 4 códigos comunales, 1 no es válido: 99.
+    Si tienes nombres de comuna, usa `territorial::validar_comunas()` y luego `territorial::as_codigo_comuna()` para generar códigos de comunas.
+
+Los mensajes incluyen los códigos válidos, los incorrectos, y los
+desactualizados o antiguos. Para más información, revisa la viñeta:
+[`vignette("codigos_unicos_territoriales", package = "territorial")`](https://bastianolea.github.io/territorial/articles/codigos_unicos_territoriales.md)
+
+### Obtener códigos de comunas a partir de nombres
 
 Si tenemos nombres de comunas, pero sin códigos únicos territoriales,
 podemos usar
@@ -701,11 +775,11 @@ territorios |>
     # A tibble: 5 × 3
       codigo_comuna nombre_comuna clasificacion
               <dbl> <chr>         <fct>
-    1         10103 Cochamó       Rural
-    2         14204 Río Bueno     Mixta
-    3         13122 Peñalolén     Urbana
-    4         13505 San Pedro     Rural
-    5          6202 La Estrella   Rural        
+    1          8310 San Rosendo   Rural
+    2          4305 Río Hurtado   Rural
+    3         10103 Cochamó       Rural
+    4          1405 Pica          Rural
+    5          6108 Machalí       Urbana       
 
 Si sólo necesitas saber si una comuna es rural, usa
 [`is_rural()`](https://bastianolea.github.io/territorial/reference/is_rural.md),
@@ -750,6 +824,7 @@ reportes](https://bastianolea.rbind.io/blog/quarto_reportes/) o
 ## Datos regionales
 
 Las siguientes son funciones de R centradas en las regiones de Chile.
+
 Puedes obtener las regiones con la función
 [`regiones()`](https://bastianolea.github.io/territorial/reference/regiones.md):
 
@@ -776,6 +851,25 @@ regiones()
     [14] "Los Lagos"
     [15] "Aysén del General Carlos Ibáñez del Campo"
     [16] "Magallanes y de la Antártica Chilena"     
+
+Para obtener los nombres de regiones a partir de sus códigos, usa
+[`as_nombre_region()`](https://bastianolea.github.io/territorial/reference/as_nombre_region.md),
+y para el caso inverso (convertir nombres en códigos), usa
+[`as_codigo_region()`](https://bastianolea.github.io/territorial/reference/as_codigo_region.md):
+
+``` r
+
+as_nombre_region(c(15, 4, 10))
+```
+
+    [1] "Arica y Parinacota" "Coquimbo"           "Los Lagos"         
+
+``` r
+
+as_codigo_region(c("Maule", "Ñuble"))
+```
+
+    [1]  7 16
 
 Las regiones con sus códigos territoriales puedes sacarlas de la tabla
 [`territorial::territorios`](https://bastianolea.github.io/territorial/reference/territorios.md):
@@ -811,27 +905,6 @@ regiones
     15            11 Aysén del General Carlos Ibáñez del Campo
     16            12 Magallanes y de la Antártica Chilena     
 
-### Convertir entre nombres y códigos de regiones
-
-Para obtener los nombres de regiones a partir de sus códigos, usa
-[`as_nombre_region()`](https://bastianolea.github.io/territorial/reference/as_nombre_region.md),
-y para el caso inverso,
-[`as_codigo_region()`](https://bastianolea.github.io/territorial/reference/as_codigo_region.md):
-
-``` r
-
-as_nombre_region(c(15, 4, 10))
-```
-
-    [1] "Arica y Parinacota" "Coquimbo"           "Los Lagos"         
-
-``` r
-
-as_codigo_region(c("Maule", "Ñuble"))
-```
-
-    [1]  7 16
-
 ### Ordenar regiones de Chile
 
 Cuando trabajamos datos de nivel regional, una necesidad común es
@@ -839,34 +912,6 @@ Cuando trabajamos datos de nivel regional, una necesidad común es
 geográfico](https://bastianolea.rbind.io/blog/ordenar_regiones/); es
 decir, de norte a sur. Para ello existe la función
 [`ordenar_regiones()`](https://bastianolea.github.io/territorial/reference/ordenar_regiones.md):
-
-``` r
-
-regiones
-```
-
-    # A tibble: 16 × 2
-       codigo_region nombre_region
-               <dbl> <chr>
-     1            15 Arica y Parinacota
-     2             1 Tarapacá
-     3             2 Antofagasta
-     4             3 Atacama
-     5             4 Coquimbo
-     6             5 Valparaíso
-     7            13 Metropolitana de Santiago
-     8             6 Libertador General Bernardo O'Higgins
-     9             7 Maule
-    10            16 Ñuble
-    11             8 Biobío
-    12             9 La Araucanía
-    13            14 Los Ríos
-    14            10 Los Lagos
-    15            11 Aysén del General Carlos Ibáñez del Campo
-    16            12 Magallanes y de la Antártica Chilena     
-
-Aquí tenemos las regiones en orden según su numeración (código único
-territorial de las regiones), pero queremos ordenarlas de norte a sur:
 
 ``` r
 
@@ -894,6 +939,8 @@ regiones |>
     15            11 Aysén del General Carlos Ibáñez del Campo
     16            12 Magallanes y de la Antártica Chilena     
 
+Así obtenemos fácilmente las regiones de Chile ordenadas de norte a sur.
+
 ### Validación de calidad de nombres de regiones
 
 Otro problema que podemos tener son datos de regiones con los nombres
@@ -904,37 +951,24 @@ existentes:
 
 ``` r
 
-regiones_sucias <- tibble(nombre_region = c("los lagos", "nuble", "OHIGGINS", "Araucania"))
-
-regiones_sucias
+regiones <- c("los lagos", "nuble", "OHIGGINS", "Araucania")
 ```
-
-    # A tibble: 4 × 1
-      nombre_region
-      <chr>
-    1 los lagos
-    2 nuble
-    3 OHIGGINS
-    4 Araucania    
 
 ``` r
 
-regiones_sucias |> 
+regiones |> 
   validar_regiones()
 ```
 
-    ℹ No se especificó la variable: asumiendo columna `nombre_region`
+    ℹ Mayúsculas: 1 caso de regiones escritas en mayúsculas
 
-    Warning: Mayúsculas: 1 caso de regiones escritas en mayúsculas
+    ℹ Mayúsculas: 2 casos de regiones escritas en minúsculas
 
-    Warning: Mayúsculas: 2 casos de regiones escritas en minúsculas
+    ℹ Ortografía: 1 caso de la Región de Ñuble escrita sin eñe
 
-    Warning: Ortografía: 1 caso de la Región de Ñuble escrita sin eñe
+    ℹ Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo (')
 
-    Warning: Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo
-    (')
-
-    Warning: Ortografía: 1 caso de regiones escritas sin tilde
+    ℹ Ortografía: 1 caso de regiones escritas sin tilde
 
     ✖ Validación de regiones: se encontraron 6 problemas con las regiones!
 
@@ -952,18 +986,10 @@ escritas:
 
 ``` r
 
-regiones_sucias <- tibble(nombre_region = c("NUBLE", "AISEN", "OHIGINS", "RM"))
-
-regiones_sucias
+regiones <- tibble(
+  nombre_region = c("NUBLE", "AISEN", "OHIGINS", "RM")
+  )
 ```
-
-    # A tibble: 4 × 1
-      nombre_region
-      <chr>
-    1 NUBLE
-    2 AISEN
-    3 OHIGINS
-    4 RM           
 
 Usamos
 [`limpiar_regiones()`](https://bastianolea.github.io/territorial/reference/limpiar_regiones.md)
@@ -971,7 +997,7 @@ para obtener versiones válidas de los nombres:
 
 ``` r
 
-regiones_sucias |> 
+regiones |> 
   limpiar_regiones() # asume que la columna es `nombre_region`
 ```
 
@@ -1007,6 +1033,20 @@ regiones_sucias |>
     3 Libertador General Bernardo O'Higgins
     4 Metropolitana de Santiago                
 
+#### Funciones para confirmar nombres de regiones
+
+Si necesitamos más control, también podemos confirmar los nombres
+manualmente consultando si las comunas son válidas:
+
+``` r
+
+nombres_regiones <- c("Maule", "Ñuble", "Biobío", "Basty")
+
+is_nombre_region(nombres_regiones)
+```
+
+    [1]  TRUE  TRUE  TRUE FALSE
+
 ### Acortar nombres de regiones de Chile
 
 Hay regiones de Chile con nombres extensos, y que en ciertos contextos
@@ -1017,9 +1057,14 @@ podemos
 
 ``` r
 
+regiones <- territorios |> 
+  select(ends_with("region")) |> 
+  distinct()
+
 regiones |> 
   ordenar_regiones() |> 
-  mutate(nombre_region_corto = acortar_regiones(nombre_region))
+  mutate(nombre_region_corto = acortar_regiones(nombre_region),
+         .before = nombre_region)
 ```
 
     Warning: There was 1 warning in `mutate()`.
@@ -1029,24 +1074,24 @@ regiones |>
     convertirlos a texto
 
     # A tibble: 16 × 3
-       codigo_region nombre_region                             nombre_region_corto
-               <dbl> <fct>                                     <chr>
-     1            15 Arica y Parinacota                        Arica y Parinacota
-     2             1 Tarapacá                                  Tarapacá
-     3             2 Antofagasta                               Antofagasta
-     4             3 Atacama                                   Atacama
-     5             4 Coquimbo                                  Coquimbo
-     6             5 Valparaíso                                Valparaíso
-     7            13 Metropolitana de Santiago                 Metropolitana
-     8             6 Libertador General Bernardo O'Higgins     O'Higgins
-     9             7 Maule                                     Maule
-    10            16 Ñuble                                     Ñuble
-    11             8 Biobío                                    Biobío
-    12             9 La Araucanía                              La Araucanía
-    13            14 Los Ríos                                  Los Ríos
-    14            10 Los Lagos                                 Los Lagos
-    15            11 Aysén del General Carlos Ibáñez del Campo Aysén
-    16            12 Magallanes y de la Antártica Chilena      Magallanes         
+       codigo_region nombre_region_corto nombre_region
+               <dbl> <chr>               <fct>
+     1            15 Arica y Parinacota  Arica y Parinacota
+     2             1 Tarapacá            Tarapacá
+     3             2 Antofagasta         Antofagasta
+     4             3 Atacama             Atacama
+     5             4 Coquimbo            Coquimbo
+     6             5 Valparaíso          Valparaíso
+     7            13 Metropolitana       Metropolitana de Santiago
+     8             6 O'Higgins           Libertador General Bernardo O'Higgins
+     9             7 Maule               Maule
+    10            16 Ñuble               Ñuble
+    11             8 Biobío              Biobío
+    12             9 La Araucanía        La Araucanía
+    13            14 Los Ríos            Los Ríos
+    14            10 Los Lagos           Los Lagos
+    15            11 Aysén               Aysén del General Carlos Ibáñez del Campo
+    16            12 Magallanes          Magallanes y de la Antártica Chilena     
 
 ### Clasificar regiones de Chile en macrozonas
 
@@ -1124,14 +1169,7 @@ Para saber qué comunas forman parte de una región, usa
 
 ``` r
 
-region <- regiones()[4]
-
-region
-```
-
-    [1] "Atacama"
-
-``` r
+region <- "Atacama"
 
 obtener_comunas(region)
 ```

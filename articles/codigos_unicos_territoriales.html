@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">territorial</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Cambiar la navegación">
@@ -99,10 +99,10 @@
 </div>
 <p>El Ministerio del Interior de Chile es el organismo encargado de establecer la división política administrativa de Chile, y entre otras tareas, esto implica la sistematización de una codificación única para reconocer las regiones, provincias y comunas del país. La última actualización fue en 2018, al incluirse la región de Ñuble.</p>
 <p>Los códigos únicos territoriales son números que identifican de manera única a las regiones, provincias y comunas de Chile. Son especialmente útiles para poder trabajar con datos territoriales sin tener que estar filtrando constantemente por nombres, que pueden ser largos, difíciles de escirbir, o derechamente incorrectos. Por eso, al trabajar con datos se prefiere operar sobre los códigos únicos territoriales para eliminar posibilidades de error.</p>
-<p>El paquete <a href="https://bastianolea.github.io/territorial">territorial</a> incluye la tabla de datos <code>territorios</code>, que presenta los códigos únicos territoriales de regiones, provincias y comunas, junto a sus nombres oficiales.</p>
+<p>El paquete <code>territorial</code> incluye la tabla de datos <code>territorios</code>, que presenta los códigos únicos territoriales de regiones, provincias y comunas, junto a sus nombres oficiales.</p>
 <section class="level2"><h2 id="regiones">Regiones<a class="anchor" aria-label="anchor" href="#regiones"></a>
 </h2>
-<p>Las <strong>regiones</strong> se identifican con un código entre 1 y 16, siendo 1 Tarapacá, 16 Ñuble, y 13 la Región Metropolitana.</p>
+<p>Las <strong>regiones</strong> se identifican con un código entre 1 y 16, siendo 1 Tarapacá, 16 Ñuble, y 13 la Región Metropolitana. Dentro de las funciones y tablas de datos del paquete <code>territorial</code>, el código regional se identifica como <code>codigo_region</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">territorial</span><span class="fu">::</span><span class="va"><a href="../reference/territorios.html">territorios</a></span> <span class="op">|&gt;</span> </span>
@@ -173,6 +173,16 @@
 7          1405 Pica                        14 Tamarugal       </code></pre>
 </div>
 </div>
+<p>Algunas fuentes anteponen ceros a los códigos únicos territoriales, pero a lo largo del paquete <code>territorial</code> los CUT se tratan como números, por lo que carecen de un cero al inicio.</p>
+<p>Puedes confirmar si el código único territorial de una comuna es válido con la función <code><a href="../reference/is_codigo_comuna.html">is_codigo_comuna()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/is_codigo_comuna.html">is_codigo_comuna</a></span><span class="op">(</span><span class="fl">1101</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>Puedes obtener un vector de todos los códigos únicos territoriales de comunas con la función <code><a href="../reference/codigos_comunas.html">codigos_comunas()</a></code>.</p>
 </section><section class="level2"><h2 id="códigos-únicos-territoriales-obsoletos">Códigos Únicos Territoriales obsoletos<a class="anchor" aria-label="anchor" href="#c%C3%B3digos-%C3%BAnicos-territoriales-obsoletos"></a>
 </h2>
 <p>A medida que se han ido creando regiones, provincias y comunas nuevas, éstas adquieren nuevos códigos únicos territoriales (CUT), dejando CUT desactualizados. Es posible entonces que encuentres comunas o provincias con CUT antiguos, que no van a coincidir con los vigentes.</p>
@@ -180,7 +190,7 @@
 <p>Otro ejemplo podrían ser las comunas de la actual <strong>provincia de Marga Marga</strong>, creada en 2009, que hizo que varias comunas de la región de Valparaíso cambiaran su CUT: por ejemplo, Olmué pasó de ser 5507 a ser 5803.</p>
 <p>Puedes ver una lista de comunas que han cambiado sus códigos únicos territoriales con la tabla <code><a href="../reference/cut_historicos.html">territorial::cut_historicos</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cut_historicos</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">nombre_comuna</span>, <span class="va">codigo_comuna_2017</span>, <span class="va">codigo_comuna_2004</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">codigo_comuna_2017</span> <span class="op">!=</span> <span class="va">codigo_comuna_2004</span><span class="op">)</span></span></code></pre></div>
@@ -205,7 +215,7 @@
 </h3>
 <p>Creemos un <em>dataframe</em> con los dos ejemplos anteriores de comunas con códigos únicos territoriales antiguos:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">nombre_comuna</span>, <span class="op">~</span><span class="va">codigo_comuna</span>,</span>
 <span>  <span class="st">"San Carlos"</span>,    <span class="fl">8416</span>,</span>
@@ -214,7 +224,7 @@
 </div>
 <p>Ahora revisemos si los códigos únicos territoriales están dentro de los actualmente válidos:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>valido <span class="op">=</span> <span class="fu"><a href="../reference/is_codigo_comuna.html">is_codigo_comuna</a></span><span class="op">(</span><span class="va">codigo_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -227,7 +237,7 @@
 </div>
 <p>La función <code><a href="../reference/is_codigo_comuna_antiguo.html">is_codigo_comuna_antiguo()</a></code> nos confirma que efectivamente son códigos comunales desactualizados:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>antiguo <span class="op">=</span> <span class="fu"><a href="../reference/is_codigo_comuna_antiguo.html">is_codigo_comuna_antiguo</a></span><span class="op">(</span><span class="va">codigo_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -240,7 +250,7 @@
 </div>
 <p>En estos casos, podemos usar <code><a href="../reference/actualizar_codigo_comuna.html">actualizar_codigo_comuna()</a></code> para aplicar la corrección automática:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>codigo_comuna_antiguo <span class="op">=</span> <span class="va">codigo_comuna</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>codigo_comuna_actual <span class="op">=</span> <span class="fu"><a href="../reference/actualizar_codigo_comuna.html">actualizar_codigo_comuna</a></span><span class="op">(</span><span class="va">codigo_comuna_antiguo</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>

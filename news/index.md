@@ -1,5 +1,33 @@
 # Registro de cambios
 
+## territorial 0.9.21 (2026/12/30)
+
+- Nueva función:
+  [`confirmar_comunas()`](https://bastianolea.github.io/territorial/reference/confirmar_comunas.md),
+  que compara una columna de códigos comunales con una columna de
+  nombres de comuna y avisa si hay casos donde no coinciden. Sirve para
+  validar la concordancia de ambas columnas, por si se sospecha que
+  podrían venir valores aparentemente correctos pero que son
+  comparativamente incorrectos.
+
+## territorial 0.9.20 (2026/12/29)
+
+- Mejoras: viñeta de códigos únicos territoriales
+  ([`vignette("comunas_provincias_regiones")`](https://bastianolea.github.io/territorial/articles/comunas_provincias_regiones.md))
+  para explicar el tema de los códigos únicos territoriales antiguos y
+  cómo convertirlos/actualizarlos.
+- Nueva función:
+  [`validar_codigos_comunas()`](https://bastianolea.github.io/territorial/reference/validar_codigos_comunas.md),
+  similar a
+  [`validar_comunas()`](https://bastianolea.github.io/territorial/reference/validar_comunas.md),
+  que emite mensajes indicando qué códigos tienen problemas y cómo
+  resolverlos.
+- Nueva función:
+  [`codigos_comunas_antiguos()`](https://bastianolea.github.io/territorial/reference/codigos_comunas_antiguos.md),
+  similar a
+  [`codigos_comunas()`](https://bastianolea.github.io/territorial/reference/codigos_comunas.md),
+  entrega un vector con los CUT desactualizados
+
 ## territorial 0.9.19 (2026/12/19)
 
 - Mejoras: cambios de limpieza de textos en

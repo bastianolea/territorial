@@ -70,13 +70,11 @@ También puedes instalar la versión de desarrollo desde
 pak::pak("bastianolea/territorial")
 ```
 
-## Usando `{territorial}`
+## Usando `territorial`
 
-Como su nombre lo dice,
-[territorial](https://bastianolea.github.io/territorial) entrega
-herramientas para trabajar con datos territoriales de Chile, entendidos
-como datos tabulares cuyas observaciones correspondan a comunas o
-regiones del país.
+Como su nombre lo dice, `territorial` entrega herramientas para trabajar
+con datos territoriales de Chile, entendidos como datos tabulares cuyas
+observaciones correspondan a comunas o regiones del país.
 
 La premisa del paquete es que tenemos una [tabla
 principal](https://bastianolea.github.io/territorial/articles/comunas_provincias_regiones.html),
@@ -492,6 +490,9 @@ o para adaptar nombres según el contexto:
 - [`ubicar_comunas()`](https://bastianolea.github.io/territorial/reference/ubicar_comunas.md):
   entrega la región o provincia (según el argumento `nivel`) donde se
   ubica cada comuna, a partir de códigos o nombres de comunas
+- [`actualizar_codigo_comuna()`](https://bastianolea.github.io/territorial/reference/actualizar_codigo_comuna.md):
+  si trabajas con datos antiguos, te permite actualizar los códigos
+  únicos territoriales desactualizados a sus versiones actuales
 
 ------------------------------------------------------------------------
 

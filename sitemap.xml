@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://bastianolea.github.io/territorial/404.html</loc></url>
+<url><loc>https://bastianolea.github.io/territorial/AGENTS.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/CONTRIBUTING.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/LICENSE.html</loc></url>
@@ -40,7 +41,9 @@
 <url><loc>https://bastianolea.github.io/territorial/reference/capitales_regionales.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/clasificacion.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/codigos_comunas.html</loc></url>
+<url><loc>https://bastianolea.github.io/territorial/reference/codigos_comunas_antiguos.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/comunas.html</loc></url>
+<url><loc>https://bastianolea.github.io/territorial/reference/confirmar_comunas.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/contar_comunas.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/contextualizar.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/cut_historicos.html</loc></url>
@@ -71,6 +74,7 @@
 <url><loc>https://bastianolea.github.io/territorial/reference/ubicar_comunas.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/ubicar_localidades.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/ubicar_provincias.html</loc></url>
+<url><loc>https://bastianolea.github.io/territorial/reference/validar_codigos_comunas.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/validar_comunas.html</loc></url>
 <url><loc>https://bastianolea.github.io/territorial/reference/validar_regiones.html</loc></url>
 </urlset>

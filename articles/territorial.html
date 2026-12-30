@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">territorial</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Cambiar la navegación">
@@ -114,9 +114,9 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="../reference/comunas.html">comunas</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "Retiro"          "Caldera"         "San Esteban"     "Paihuano"
- [5] "O'Higgins"       "Padre Las Casas" "Chimbarongo"     "Lago Ranco"
- [9] "Constitución"    "Longaví"         "San Ramón"       "Las Cabras"     </code></pre>
+<pre><code> [1] "Peralillo"        "La Reina"         "Río Bueno"        "Juan Fernández"
+ [5] "Torres del Paine" "Negrete"          "Chillán"          "Petorca"
+ [9] "La Cisterna"      "Saavedra"         "Chonchi"          "Quirihue"        </code></pre>
 </div>
 </div>
 <p>Del mismo modo, <code><a href="../reference/codigos_comunas.html">codigos_comunas()</a></code> entrega un vector con todos los códigos únicos territoriales de comunas válidos:</p>
@@ -124,7 +124,7 @@
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="../reference/codigos_comunas.html">codigos_comunas</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1]  3103  6304 16105 12301 10101  4303 12401  6113  1404 10109  6309 13121</code></pre>
+<pre><code> [1]  9119  9115 11203  1401 10404  6204 16107  1402 13602  8111 11401 10302</code></pre>
 </div>
 </div>
 <section class="level3"><h3 id="tabla-de-comunas-provincias-y-regiones-de-chile">Tabla de comunas, provincias y regiones de Chile<a class="anchor" aria-label="anchor" href="#tabla-de-comunas-provincias-y-regiones-de-chile"></a>
@@ -370,22 +370,12 @@
 </div>
 </div>
 <p>Lo anterior sería equivalente a hacer <code>comunas %in% territorial::comunas()</code>. Esto puede servir, por ejemplo, para validar datos en una aplicación Shiny.</p>
-<p>También se puede confirmar si los códigos únicos territoriales son válidos:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1101</span>, <span class="fl">1107</span>, <span class="cn">NA</span>, <span class="fl">99999</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="../reference/is_codigo_comuna.html">is_codigo_comuna</a></span><span class="op">(</span><span class="va">comunas</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1]  TRUE  TRUE FALSE FALSE</code></pre>
-</div>
-</div>
-</section></section><section class="level3"><h3 id="revisar-presencia-de-comunas-en-una-tabla">Revisar presencia de comunas en una tabla<a class="anchor" aria-label="anchor" href="#revisar-presencia-de-comunas-en-una-tabla"></a>
+</section></section><section class="level3"><h3 id="revisar-presencia-de-comunas">Revisar presencia de comunas<a class="anchor" aria-label="anchor" href="#revisar-presencia-de-comunas"></a>
 </h3>
 <p>Otro caso de validación de datos territoriales puede ser cuando nos encontramos con una tabla que tiene muchas observaciones, y queremos confirmar si tiene casos para todas las comunas del país, o bien, si hay comunas que están faltantes entre sus datos.</p>
 <p>Para el ejemplo, creemos una tabla de datos con muchas observaciones de comunas:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">n_comunas</span> <span class="op">&lt;-</span> <span class="fl">324</span></span>
@@ -402,66 +392,91 @@
 <span><span class="va">base</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 972 × 4
-   nombre_comuna    codigo_comuna name     value
-   &lt;chr&gt;                    &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;
- 1 Yerbas Buenas             7408 c     0.000366
- 2 Queilén                  10207 a     0.00113
- 3 Diego de Almagro          3202 c     0.00283
- 4 Quilicura                13125 a     0.00369
- 5 San Clemente              7109 b     0.00377
- 6 Alhué                    13502 a     0.00427
- 7 Aysén                    11201 c     0.00459
- 8 Cerro Navia              13103 a     0.00546
- 9 Olmué                     5803 c     0.00926
-10 Río Verde                12103 c     0.0119
+   nombre_comuna codigo_comuna name       value
+   &lt;chr&gt;                 &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;
+ 1 Rengo                  6115 b     0.00000731
+ 2 El Tabo                5605 b     0.000222
+ 3 Río Negro             10305 b     0.00154
+ 4 Lago Verde            11102 a     0.00251
+ 5 Chanco                 7202 c     0.00300
+ 6 Futrono               14202 b     0.00372
+ 7 Petorca                5404 a     0.00436
+ 8 Alto Hospicio          1107 c     0.00531
+ 9 Villa Alegre           7407 a     0.00697
+10 Primavera             12302 a     0.00776
 # ℹ 962 more rows</code></pre>
 </div>
 </div>
 <p>Esta tabla tiene 972 filas, ¿cómo confirmar si existen datos para todas las comunas de Chile? Para eso está la función <code><a href="../reference/contar_comunas.html">contar_comunas()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/contar_comunas.html">contar_comunas</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>ℹ Cantidad de comunas únicas: 324</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: La cantidad de comunas es anómala: hay 324, pero deberían ser 346. Revísalas
-con `territorial::validar_comunas()`</code></pre>
+<pre><code>✖ La cantidad de comunas es anómala: hay 324, pero deberían ser 346. Revísalas con `territorial::validar_comunas()`</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>→ Las comunas faltantes son: El Quisco, Llaillay, Peñalolén, Quinta Normal, Isla de Maipo, Machalí, Paredones, Santa Cruz, Río Claro, Portezuelo, Trehuaco, Concepción, Los Álamos, Santa Bárbara, Loncoche, Máfil, Curaco de Vélez, Futaleufú, Coyhaique, Cabo de Hornos, Timaukel y Torres del Paine</code></pre>
+<pre><code>→ Las comunas faltantes son: Arica, Alto del Carmen, Punitaqui, Río Hurtado, Calle Larga, Catemu, Putaendo, Estación Central, La Granja, La Reina y 12 comunas más</code></pre>
 </div>
 </div>
 <p>La función <code><a href="../reference/contar_comunas.html">contar_comunas()</a></code> nos indica cuántas comunas únicas hay, y las que faltan. Esto es útil porque muchas veces las bases de datos reales no tienen datos para todas las comunas, sobre todo las más pequeñas y remotas.</p>
 <p>Si dentro de esa tabla con comunas quieres confirmar si existe una en específico, o saber cómo viene escrita, usa la utilidad <code><a href="../reference/buscar_comuna.html">buscar_comuna()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/buscar_comuna.html">buscar_comuna</a></span><span class="op">(</span><span class="st">"Alto"</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>! Se encontraron 30 resultados, mostrando sólo 6.</code></pre>
+<pre><code>! Se encontraron 27 resultados, mostrando sólo 6.</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>ℹ Los resultados más cercanos al término `Alto` son: Alto del Carmen, Alto Hospicio, Alto Biobío y Puente Alto</code></pre>
+<pre><code>ℹ Los resultados más cercanos al término `Alto` son: Alto Hospicio, Alto Biobío y Puente Alto</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 5
-  nombre_comuna   codigo_comuna name  value puntaje
-  &lt;chr&gt;                   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;   &lt;dbl&gt;
-1 Alto del Carmen          3302 a     0.215       1
-2 Alto Hospicio            1107 b     0.314       1
-3 Alto Biobío              8314 c     0.549       1
-4 Puente Alto             13201 b     0.561       1
-5 Puente Alto             13201 a     0.591       1
-6 Alto Biobío              8314 b     0.659       1</code></pre>
+  nombre_comuna codigo_comuna name    value puntaje
+  &lt;chr&gt;                 &lt;dbl&gt; &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 Alto Hospicio          1107 c     0.00531       1
+2 Alto Hospicio          1107 a     0.236         1
+3 Alto Hospicio          1107 b     0.376         1
+4 Alto Biobío            8314 a     0.420         1
+5 Puente Alto           13201 c     0.499         1
+6 Puente Alto           13201 b     0.570         1</code></pre>
+</div>
+</div>
+</section><section class="level3"><h3 id="confirmar-si-nombres-de-comunas-se-corresponden-con-códigos-comunales">Confirmar si nombres de comunas se corresponden con códigos comunales<a class="anchor" aria-label="anchor" href="#confirmar-si-nombres-de-comunas-se-corresponden-con-c%C3%B3digos-comunales"></a>
+</h3>
+<p>Puede ocurrir que a primera vista los datos sean correctos, pero que existan observaciones incorrectas: por ejemplo, un nombre de comuna válido pero que tiene asignado un código comunal que no le corresponde, o viceversa.</p>
+<p>Para validar la consistencia de ambas variables a la vez, usamos <code><a href="../reference/confirmar_comunas.html">confirmar_comunas()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb63"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">codigo_comuna</span>, <span class="op">~</span><span class="va">nombre_comuna</span>,</span>
+<span>  <span class="fl">13101</span>,          <span class="st">"Santiago"</span>,</span>
+<span>  <span class="fl">13102</span>,          <span class="st">"Cerrillos"</span>, </span>
+<span>  <span class="fl">13103</span>,          <span class="st">"Cerro Navia"</span>,</span>
+<span>  <span class="fl">13104</span>,          <span class="st">"Futaleufú"</span> <span class="co"># dato inconsistente</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>En este caso, la cuarta observación es una comuna válida, pero el código comunal la delata como incorrecta:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb64"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">datos</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="../reference/confirmar_comunas.html">confirmar_comunas</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>✖ Confirmación de comunas: se detectó 1 comuna discrepante con respecto a su código comunal: Futaleufú (13104)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>! Dependiendo de la confiabilidad de los datos, usar `territorial::limpiar_comunas()` y/o `territorial::validar_codigos_comunas()` para planificar su limpieza.</code></pre>
 </div>
 </div>
 </section><section class="level3"><h3 id="crear-nombres-de-comunas-a-partir-de-códigos-únicos-territoriales">Crear nombres de comunas a partir de códigos únicos territoriales<a class="anchor" aria-label="anchor" href="#crear-nombres-de-comunas-a-partir-de-c%C3%B3digos-%C3%BAnicos-territoriales"></a>
 </h3>
 <p>Algo que suele pasar es tener datos comunales con las comunas mal escritas, pero que vienen con códigos únicos territoriales. En este caso, aparte de limpiarlas con <code><a href="../reference/limpiar_comunas.html">limpiar_comunas()</a></code>, podemos crear los nombres de comunas a partir de los códigos únicos territoriales con <code><a href="../reference/as_nombre_comuna.html">as_nombre_comuna()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
@@ -479,7 +494,7 @@ con `territorial::validar_comunas()`</code></pre>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 2
@@ -496,7 +511,7 @@ con `territorial::validar_comunas()`</code></pre>
  9         16202 COBQUECURA
 10         13116 LO ESPEJO    </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># crear nombres de comuna a partir de códigos comunales</span></span>
 <span><span class="va">datos</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>nombre_comuna <span class="op">=</span> <span class="fu"><a href="../reference/as_nombre_comuna.html">as_nombre_comuna</a></span><span class="op">(</span><span class="va">codigo_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -517,11 +532,52 @@ con `territorial::validar_comunas()`</code></pre>
 </div>
 </div>
 <p>Con esta estragegia simplemente ignoramos los nombres de comunas que venían en la base, y usamos solamente los códigos comunales para reconstruir los nombres, evitando incertidumbre.</p>
-</section><section class="level3"><h3 id="obtener-códigos-únicos-territoriales-a-partir-de-nombres-de-comunas">Obtener códigos únicos territoriales a partir de nombres de comunas<a class="anchor" aria-label="anchor" href="#obtener-c%C3%B3digos-%C3%BAnicos-territoriales-a-partir-de-nombres-de-comunas"></a>
+</section><section class="level3"><h3 id="validación-de-códigos-de-comunas">Validación de códigos de comunas<a class="anchor" aria-label="anchor" href="#validaci%C3%B3n-de-c%C3%B3digos-de-comunas"></a>
+</h3>
+<p>Sin embargo, también es posible que una base de datos venga con códigos únicos territoriales erróneos o desactualizados. Podemos confirmar si los códigos únicos territoriales son válidos:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb72"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1101</span>, <span class="fl">1107</span>, <span class="cn">NA</span>, <span class="fl">99999</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/is_codigo_comuna.html">is_codigo_comuna</a></span><span class="op">(</span><span class="va">comunas</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE FALSE FALSE</code></pre>
+</div>
+</div>
+<p>Para una validación más completa de los códigos de comuna, existe <code><a href="../reference/validar_codigos_comunas.html">validar_codigos_comunas()</a></code>. Por ejemplo:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb74"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">nombre_comuna</span>, <span class="op">~</span><span class="va">codigo_comuna</span>,</span>
+<span>  <span class="st">"Coihueco"</span>,     <span class="fl">99</span>,</span>
+<span>  <span class="st">"Ovalle"</span>,       <span class="fl">4301</span>,  </span>
+<span>  <span class="st">"Huara"</span>,        <span class="fl">1404</span>, </span>
+<span>  <span class="st">"Olmué"</span>,        <span class="fl">5507</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>Aplicamos <code><a href="../reference/validar_codigos_comunas.html">validar_codigos_comunas()</a></code> para recibir un diagnóstico de la calidad de los códigos únicos territoriales comunales:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb75"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">datos</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="../reference/validar_codigos_comunas.html">validar_codigos_comunas</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>✔ De los 4 códigos comunales, 2 son válidos: 4301 y 1404.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>! De los 4 códigos comunales, 1 es antiguo o desactualizado: 5507.
+Usa `territorial::actualizar_codigo_comuna()` para corregirlos.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>! De los 4 códigos comunales, 1 no es válido: 99.
+Si tienes nombres de comuna, usa `territorial::validar_comunas()` y luego `territorial::as_codigo_comuna()` para generar códigos de comunas.</code></pre>
+</div>
+</div>
+<p>Los mensajes incluyen los códigos válidos, los incorrectos, y los desactualizados o antiguos. Para más información, revisa la viñeta: <code><a href="../articles/codigos_unicos_territoriales.html">vignette("codigos_unicos_territoriales", package = "territorial")</a></code></p>
+</section><section class="level3"><h3 id="obtener-códigos-de-comunas-a-partir-de-nombres">Obtener códigos de comunas a partir de nombres<a class="anchor" aria-label="anchor" href="#obtener-c%C3%B3digos-de-comunas-a-partir-de-nombres"></a>
 </h3>
 <p>Si tenemos nombres de comunas, pero sin códigos únicos territoriales, podemos usar <code><a href="../reference/as_codigo_comuna.html">as_codigo_comuna()</a></code> para crear los códigos únicos territoriales a partir de los nombres de comunas:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
@@ -535,7 +591,7 @@ con `territorial::validar_comunas()`</code></pre>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb80"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 2
@@ -548,7 +604,7 @@ con `territorial::validar_comunas()`</code></pre>
 5 Ñuñoa             1
 6 Conchalí          2</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb73"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb82"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># agregar códigos comunales a partir de nombres de comunas</span></span>
 <span><span class="va">datos</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>codigo_comuna <span class="op">=</span> <span class="fu"><a href="../reference/as_codigo_comuna.html">as_codigo_comuna</a></span><span class="op">(</span><span class="va">nombre_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -569,7 +625,7 @@ con `territorial::validar_comunas()`</code></pre>
 </h3>
 <p>Si tenemos datos de nivel comunal pero les faltan variables territoriales, podemos <em>contextualizar</em> los datos comunales al agregarles todas las variables que les faltan con la función <code><a href="../reference/contextualizar.html">contextualizar()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb75"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">nombre_comuna</span>, <span class="op">~</span><span class="va">valor</span>,</span>
 <span>  <span class="st">"Cerrillos"</span>,    <span class="fl">1</span>,</span>
@@ -577,7 +633,7 @@ con `territorial::validar_comunas()`</code></pre>
 <span>  <span class="st">"Putre"</span>,        <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb76"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb85"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
@@ -587,7 +643,7 @@ con `territorial::validar_comunas()`</code></pre>
 2 Arica             2
 3 Putre             3</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb78"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb87"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/contextualizar.html">contextualizar</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
@@ -608,7 +664,7 @@ con `territorial::validar_comunas()`</code></pre>
 </div>
 <p>Si no se especifica la variable, <code><a href="../reference/contextualizar.html">contextualizar()</a></code> usa la columna <code>nombre_comuna</code> o <code>codigo_comuna</code>, cualquiera de las dos que esté presente. Por lo tanto, también funciona con tablas que sólo traen códigos únicos territoriales:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb82"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb91"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos_codigos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">codigo_comuna</span>, <span class="op">~</span><span class="va">valor</span>,</span>
 <span>  <span class="fl">13101</span>,          <span class="fl">1</span>,</span>
@@ -637,7 +693,7 @@ con `territorial::validar_comunas()`</code></pre>
 </h3>
 <p>Si tienes una comuna y quieres obtener la región a la que pertenece, usa <code><a href="../reference/ubicar_comunas.html">ubicar_comunas()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb86"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb95"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comuna</span> <span class="op">&lt;-</span> <span class="st">"Curacautín"</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/ubicar_comunas.html">ubicar_comunas</a></span><span class="op">(</span><span class="va">comuna</span><span class="op">)</span></span></code></pre></div>
@@ -647,12 +703,12 @@ con `territorial::validar_comunas()`</code></pre>
 </div>
 <p>También funciona con códigos únicos territoriales, y con el argumento <code>nivel = "provincia"</code> entrega la provincia en vez de la región:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb88"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb97"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ubicar_comunas.html">ubicar_comunas</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1101</span>, <span class="fl">13103</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Tarapacá"                  "Metropolitana de Santiago"</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb90"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb99"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ubicar_comunas.html">ubicar_comunas</a></span><span class="op">(</span><span class="st">"Puente Alto"</span>, nivel <span class="op">=</span> <span class="st">"provincia"</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Cordillera"</code></pre>
@@ -660,7 +716,7 @@ con `territorial::validar_comunas()`</code></pre>
 </div>
 <p>Si tienes varias comunas y quieres crear un texto que las contenga, usa <code><a href="../reference/redactar_comunas.html">redactar_comunas()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb92"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb101"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Lo Espejo"</span>, <span class="st">"La Granja"</span>, <span class="st">"La Pintana"</span>, <span class="st">"Puente Alto"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/redactar_comunas.html">redactar_comunas</a></span><span class="op">(</span><span class="va">comunas</span><span class="op">)</span></span></code></pre></div>
@@ -670,7 +726,7 @@ con `territorial::validar_comunas()`</code></pre>
 </div>
 <p>Si quieres saber si una comuna clasifica como urbana, mixta o rural de acuerdo a la clasificación de la <a href="https://bibliotecadigital.odepa.gob.cl/items/ce846880-f010-4868-a5d9-18c80f7ceabd" class="external-link">Oficina de Estudios y Políticas Agrarias (Odepa)</a>, usa <code><a href="../reference/agregar_clasificacion.html">agregar_clasificacion()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb94"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb103"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comunas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Curanilahue"</span>, <span class="st">"Melipilla"</span>, <span class="st">"San Pedro"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/agregar_clasificacion.html">agregar_clasificacion</a></span><span class="op">(</span><span class="va">comunas</span><span class="op">)</span></span></code></pre></div>
@@ -681,7 +737,7 @@ Levels: Rural Mixta Urbana</code></pre>
 </div>
 <p>Si le entregas una tabla de datos, <code><a href="../reference/agregar_clasificacion.html">agregar_clasificacion()</a></code> usa la columna <code>codigo_comuna</code> y agrega la columna <code>clasificacion</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb96"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb105"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">territorios</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_sample</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">codigo_comuna</span>, <span class="va">nombre_comuna</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
@@ -690,16 +746,16 @@ Levels: Rural Mixta Urbana</code></pre>
 <pre><code># A tibble: 5 × 3
   codigo_comuna nombre_comuna clasificacion
           &lt;dbl&gt; &lt;chr&gt;         &lt;fct&gt;
-1         10103 Cochamó       Rural
-2         14204 Río Bueno     Mixta
-3         13122 Peñalolén     Urbana
-4         13505 San Pedro     Rural
-5          6202 La Estrella   Rural        </code></pre>
+1          8310 San Rosendo   Rural
+2          4305 Río Hurtado   Rural
+3         10103 Cochamó       Rural
+4          1405 Pica          Rural
+5          6108 Machalí       Urbana       </code></pre>
 </div>
 </div>
 <p>Si sólo necesitas saber si una comuna es rural, usa <code><a href="../reference/is_rural.html">is_rural()</a></code>, que entrega <code>TRUE</code> o <code>FALSE</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb98"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb107"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_rural.html">is_rural</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Santiago"</span>, <span class="st">"Camiña"</span>, <span class="st">"Casablanca"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE  TRUE FALSE</code></pre>
@@ -707,7 +763,7 @@ Levels: Rural Mixta Urbana</code></pre>
 </div>
 <p>Esto es útil, por ejemplo, para filtrar tablas de datos y dejar sólo las comunas rurales:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb100"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb109"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">territorios</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">nombre_region</span>, <span class="va">nombre_comuna</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/is_rural.html">is_rural</a></span><span class="op">(</span><span class="va">nombre_comuna</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -731,9 +787,10 @@ Levels: Rural Mixta Urbana</code></pre>
 <p>Estas funciones son particularmente útiles para cuando estés <a href="https://bastianolea.rbind.io/blog/quarto_reportes/" class="external-link">creando reportes</a> o <a href="https://bastianolea.rbind.io/blog/shiny/" class="external-link">aplicaciones web Shiny.</a></p>
 </section></section><section class="level2"><h2 id="datos-regionales">Datos regionales<a class="anchor" aria-label="anchor" href="#datos-regionales"></a>
 </h2>
-<p>Las siguientes son funciones de R centradas en las regiones de Chile. Puedes obtener las regiones con la función <code><a href="../reference/regiones.html">regiones()</a></code>:</p>
+<p>Las siguientes son funciones de R centradas en las regiones de Chile.</p>
+<p>Puedes obtener las regiones con la función <code><a href="../reference/regiones.html">regiones()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb102"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb111"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bastianolea.github.io/territorial">territorial</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/regiones.html">regiones</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -756,9 +813,22 @@ Levels: Rural Mixta Urbana</code></pre>
 [16] "Magallanes y de la Antártica Chilena"     </code></pre>
 </div>
 </div>
+<p>Para obtener los nombres de regiones a partir de sus códigos, usa <code><a href="../reference/as_nombre_region.html">as_nombre_region()</a></code>, y para el caso inverso (convertir nombres en códigos), usa <code><a href="../reference/as_codigo_region.html">as_codigo_region()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb113"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/as_nombre_region.html">as_nombre_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">4</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Arica y Parinacota" "Coquimbo"           "Los Lagos"         </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb115"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/as_codigo_region.html">as_codigo_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  7 16</code></pre>
+</div>
+</div>
 <p>Las regiones con sus códigos territoriales puedes sacarlas de la tabla <code><a href="../reference/territorios.html">territorial::territorios</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb104"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb117"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">regiones</span> <span class="op">&lt;-</span> <span class="va">territorios</span> <span class="op">|&gt;</span> </span>
@@ -788,52 +858,11 @@ Levels: Rural Mixta Urbana</code></pre>
 16            12 Magallanes y de la Antártica Chilena     </code></pre>
 </div>
 </div>
-<section class="level3"><h3 id="convertir-entre-nombres-y-códigos-de-regiones">Convertir entre nombres y códigos de regiones<a class="anchor" aria-label="anchor" href="#convertir-entre-nombres-y-c%C3%B3digos-de-regiones"></a>
-</h3>
-<p>Para obtener los nombres de regiones a partir de sus códigos, usa <code><a href="../reference/as_nombre_region.html">as_nombre_region()</a></code>, y para el caso inverso, <code><a href="../reference/as_codigo_region.html">as_codigo_region()</a></code>:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb106"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/as_nombre_region.html">as_nombre_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">4</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Arica y Parinacota" "Coquimbo"           "Los Lagos"         </code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb108"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/as_codigo_region.html">as_codigo_region</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1]  7 16</code></pre>
-</div>
-</div>
-</section><section class="level3"><h3 id="ordenar-regiones-de-chile">Ordenar regiones de Chile<a class="anchor" aria-label="anchor" href="#ordenar-regiones-de-chile"></a>
+<section class="level3"><h3 id="ordenar-regiones-de-chile">Ordenar regiones de Chile<a class="anchor" aria-label="anchor" href="#ordenar-regiones-de-chile"></a>
 </h3>
 <p>Cuando trabajamos datos de nivel regional, una necesidad común es <a href="https://bastianolea.rbind.io/blog/ordenar_regiones/" class="external-link">ordenar las regiones en el orden geográfico</a>; es decir, de norte a sur. Para ello existe la función <code><a href="../reference/ordenar_regiones.html">ordenar_regiones()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb110"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 16 × 2
-   codigo_region nombre_region
-           &lt;dbl&gt; &lt;chr&gt;
- 1            15 Arica y Parinacota
- 2             1 Tarapacá
- 3             2 Antofagasta
- 4             3 Atacama
- 5             4 Coquimbo
- 6             5 Valparaíso
- 7            13 Metropolitana de Santiago
- 8             6 Libertador General Bernardo O'Higgins
- 9             7 Maule
-10            16 Ñuble
-11             8 Biobío
-12             9 La Araucanía
-13            14 Los Ríos
-14            10 Los Lagos
-15            11 Aysén del General Carlos Ibáñez del Campo
-16            12 Magallanes y de la Antártica Chilena     </code></pre>
-</div>
-</div>
-<p>Aquí tenemos las regiones en orden según su numeración (código único territorial de las regiones), pero queremos ordenarlas de norte a sur:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb112"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb119"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/ordenar_regiones.html">ordenar_regiones</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -858,46 +887,32 @@ Levels: Rural Mixta Urbana</code></pre>
 16            12 Magallanes y de la Antártica Chilena     </code></pre>
 </div>
 </div>
+<p>Así obtenemos fácilmente las regiones de Chile ordenadas de norte a sur.</p>
 </section><section class="level3"><h3 id="validación-de-calidad-de-nombres-de-regiones">Validación de calidad de nombres de regiones<a class="anchor" aria-label="anchor" href="#validaci%C3%B3n-de-calidad-de-nombres-de-regiones"></a>
 </h3>
 <p>Otro problema que podemos tener son datos de regiones con los nombres mal escritos. Para eso tenemos la función <code><a href="../reference/validar_regiones.html">validar_regiones()</a></code>, que revisará los nombres de las regiones y reportará los problemas existentes:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb114"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones_sucias</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>nombre_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"los lagos"</span>, <span class="st">"nuble"</span>, <span class="st">"OHIGGINS"</span>, <span class="st">"Araucania"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">regiones_sucias</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 1
-  nombre_region
-  &lt;chr&gt;
-1 los lagos
-2 nuble
-3 OHIGGINS
-4 Araucania    </code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb121"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"los lagos"</span>, <span class="st">"nuble"</span>, <span class="st">"OHIGGINS"</span>, <span class="st">"Araucania"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb116"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones_sucias</span> <span class="op">|&gt;</span> </span>
+<div class="sourceCode cell-code" id="cb122"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/validar_regiones.html">validar_regiones</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>ℹ No se especificó la variable: asumiendo columna `nombre_region`</code></pre>
+<pre><code>ℹ Mayúsculas: 1 caso de regiones escritas en mayúsculas</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: Mayúsculas: 1 caso de regiones escritas en mayúsculas</code></pre>
+<pre><code>ℹ Mayúsculas: 2 casos de regiones escritas en minúsculas</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: Mayúsculas: 2 casos de regiones escritas en minúsculas</code></pre>
+<pre><code>ℹ Ortografía: 1 caso de la Región de Ñuble escrita sin eñe</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: Ortografía: 1 caso de la Región de Ñuble escrita sin eñe</code></pre>
+<pre><code>ℹ Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo (')</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning: Ortografía: 1 caso de la Región de O'Higgins escrita sin su apóstrofo
-(')</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Ortografía: 1 caso de regiones escritas sin tilde</code></pre>
+<pre><code>ℹ Ortografía: 1 caso de regiones escritas sin tilde</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>✖ Validación de regiones: se encontraron 6 problemas con las regiones!</code></pre>
@@ -908,24 +923,15 @@ Levels: Rural Mixta Urbana</code></pre>
 <p>Al igual que con la función <code><a href="../reference/limpiar_comunas.html">limpiar_comunas()</a></code>, existe la función <code><a href="../reference/limpiar_regiones.html">limpiar_regiones()</a></code>, que aplica varios pasos de limpieza automatizada de textos para obtener nombres de regiones válidos.</p>
 <p>Veamos un ejemplo con una tabla de datos donde las regiones vienen mal escritas:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb124"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones_sucias</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>nombre_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NUBLE"</span>, <span class="st">"AISEN"</span>, <span class="st">"OHIGINS"</span>, <span class="st">"RM"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">regiones_sucias</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 1
-  nombre_region
-  &lt;chr&gt;
-1 NUBLE
-2 AISEN
-3 OHIGINS
-4 RM           </code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb129"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>  nombre_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NUBLE"</span>, <span class="st">"AISEN"</span>, <span class="st">"OHIGINS"</span>, <span class="st">"RM"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
 </div>
 <p>Usamos <code><a href="../reference/limpiar_regiones.html">limpiar_regiones()</a></code> para obtener versiones válidas de los nombres:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb126"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones_sucias</span> <span class="op">|&gt;</span> </span>
+<div class="sourceCode cell-code" id="cb130"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/limpiar_regiones.html">limpiar_regiones</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># asume que la columna es `nombre_region`</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>ℹ Limpiando 4 nombres de región (4 son distintos)</code></pre>
@@ -973,14 +979,31 @@ Levels: Rural Mixta Urbana</code></pre>
 4 Metropolitana de Santiago                </code></pre>
 </div>
 </div>
-</section><section class="level3"><h3 id="acortar-nombres-de-regiones-de-chile">Acortar nombres de regiones de Chile<a class="anchor" aria-label="anchor" href="#acortar-nombres-de-regiones-de-chile"></a>
+<section class="level4"><h4 id="funciones-para-confirmar-nombres-de-regiones">Funciones para confirmar nombres de regiones<a class="anchor" aria-label="anchor" href="#funciones-para-confirmar-nombres-de-regiones"></a>
+</h4>
+<p>Si necesitamos más control, también podemos confirmar los nombres manualmente consultando si las comunas son válidas:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb144"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">nombres_regiones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span>, <span class="st">"Biobío"</span>, <span class="st">"Basty"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/is_nombre_region.html">is_nombre_region</a></span><span class="op">(</span><span class="va">nombres_regiones</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE  TRUE FALSE</code></pre>
+</div>
+</div>
+</section></section><section class="level3"><h3 id="acortar-nombres-de-regiones-de-chile">Acortar nombres de regiones de Chile<a class="anchor" aria-label="anchor" href="#acortar-nombres-de-regiones-de-chile"></a>
 </h3>
 <p>Hay regiones de Chile con nombres extensos, y que en ciertos contextos requieren de una versión más breve. Por ejemplo, no siempre es relevante leer “Libertador General” o “General Carlos Ibáñez del Campo”. Para eso podemos <code><a href="../reference/acortar_regiones.html">acortar_regiones()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb140"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
+<div class="sourceCode cell-code" id="cb146"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">&lt;-</span> <span class="va">territorios</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">ends_with</a></span><span class="op">(</span><span class="st">"region"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/ordenar_regiones.html">ordenar_regiones</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>nombre_region_corto <span class="op">=</span> <span class="fu"><a href="../reference/acortar_regiones.html">acortar_regiones</a></span><span class="op">(</span><span class="va">nombre_region</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>nombre_region_corto <span class="op">=</span> <span class="fu"><a href="../reference/acortar_regiones.html">acortar_regiones</a></span><span class="op">(</span><span class="va">nombre_region</span><span class="op">)</span>,</span>
+<span>         .before <span class="op">=</span> <span class="va">nombre_region</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: There was 1 warning in `mutate()`.
 ℹ In argument: `nombre_region_corto = acortar_regiones(nombre_region)`.
@@ -990,31 +1013,31 @@ convertirlos a texto</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 16 × 3
-   codigo_region nombre_region                             nombre_region_corto
-           &lt;dbl&gt; &lt;fct&gt;                                     &lt;chr&gt;
- 1            15 Arica y Parinacota                        Arica y Parinacota
- 2             1 Tarapacá                                  Tarapacá
- 3             2 Antofagasta                               Antofagasta
- 4             3 Atacama                                   Atacama
- 5             4 Coquimbo                                  Coquimbo
- 6             5 Valparaíso                                Valparaíso
- 7            13 Metropolitana de Santiago                 Metropolitana
- 8             6 Libertador General Bernardo O'Higgins     O'Higgins
- 9             7 Maule                                     Maule
-10            16 Ñuble                                     Ñuble
-11             8 Biobío                                    Biobío
-12             9 La Araucanía                              La Araucanía
-13            14 Los Ríos                                  Los Ríos
-14            10 Los Lagos                                 Los Lagos
-15            11 Aysén del General Carlos Ibáñez del Campo Aysén
-16            12 Magallanes y de la Antártica Chilena      Magallanes         </code></pre>
+   codigo_region nombre_region_corto nombre_region
+           &lt;dbl&gt; &lt;chr&gt;               &lt;fct&gt;
+ 1            15 Arica y Parinacota  Arica y Parinacota
+ 2             1 Tarapacá            Tarapacá
+ 3             2 Antofagasta         Antofagasta
+ 4             3 Atacama             Atacama
+ 5             4 Coquimbo            Coquimbo
+ 6             5 Valparaíso          Valparaíso
+ 7            13 Metropolitana       Metropolitana de Santiago
+ 8             6 O'Higgins           Libertador General Bernardo O'Higgins
+ 9             7 Maule               Maule
+10            16 Ñuble               Ñuble
+11             8 Biobío              Biobío
+12             9 La Araucanía        La Araucanía
+13            14 Los Ríos            Los Ríos
+14            10 Los Lagos           Los Lagos
+15            11 Aysén               Aysén del General Carlos Ibáñez del Campo
+16            12 Magallanes          Magallanes y de la Antártica Chilena     </code></pre>
 </div>
 </div>
 </section><section class="level3"><h3 id="clasificar-regiones-de-chile-en-macrozonas">Clasificar regiones de Chile en macrozonas<a class="anchor" aria-label="anchor" href="#clasificar-regiones-de-chile-en-macrozonas"></a>
 </h3>
 <p>Algunos análisis requieren de agrupar las regiones de Chile en grupos, usualmente derivados de su posición geográfica. Con la función <code><a href="../reference/agregar_macrozona.html">agregar_macrozona()</a></code> se pueden clasificar las regiones del país en varios tipos de macrozona a partir de sus códigos regionales:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb143"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb149"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">regiones</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/ordenar_regiones.html">ordenar_regiones</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
@@ -1047,13 +1070,13 @@ convertirlos a texto</code></pre>
 </div>
 <p>La función también recibe nombres de regiones, o bien una tabla de datos, en cuyo caso usa la columna <code>codigo_region</code> y agrega la columna <code>macrozona</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb145"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb151"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/agregar_macrozona.html">agregar_macrozona</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span><span class="op">)</span>, tipo <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] Centro Sur
 Levels: Norte Centro Sur Austral</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb147"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb153"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>codigo_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">13</span>, <span class="fl">12</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="../reference/agregar_macrozona.html">agregar_macrozona</a></span><span class="op">(</span>tipo <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1070,15 +1093,10 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h3>
 <p>Para saber qué comunas forman parte de una región, usa <code><a href="../reference/obtener_comunas.html">obtener_comunas()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb149"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">region</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/regiones.html">regiones</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span></span>
+<div class="sourceCode cell-code" id="cb155"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">region</span> <span class="op">&lt;-</span> <span class="st">"Atacama"</span></span>
 <span></span>
-<span><span class="va">region</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Atacama"</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb151"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/obtener_comunas.html">obtener_comunas</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/obtener_comunas.html">obtener_comunas</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>ℹ Comunas de la región: Copiapó, Caldera, Tierra Amarilla, Chañaral, Diego de Almagro, Vallenar, Alto del Carmen, Freirina y Huasco</code></pre>
 </div>
@@ -1090,7 +1108,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </div>
 <p>También se pueden obtener las comunas de varias regiones a la vez, usando sus códigos regionales:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb154"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb158"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/obtener_comunas.html">obtener_comunas</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>ℹ Comunas de la región: Arica, Camarones, Putre, General Lagos, Iquique, Alto Hospicio, Pozo Almonte, Camiña, Colchane, Huara y Pica</code></pre>
@@ -1105,7 +1123,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h3>
 <p>Para obtener la tabla con las 16 comunas que son capital regional, usa <code><a href="../reference/capitales_regionales.html">capitales_regionales()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb157"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb161"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/capitales_regionales.html">capitales_regionales</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 16 × 6
@@ -1132,12 +1150,12 @@ Levels: Norte Centro Sur Austral</code></pre>
 </div>
 <p>Con <code><a href="../reference/as_capital_regional.html">as_capital_regional()</a></code> puedes obtener la capital de una o varias regiones, a partir de sus nombres o códigos:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb159"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb163"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/as_capital_regional.html">as_capital_regional</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Talca"   "Chillán"</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb161"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb165"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/as_capital_regional.html">as_capital_regional</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Arica"    "Coquimbo"</code></pre>
@@ -1145,7 +1163,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </div>
 <p>Esto puede servir cuando es necesario imputar datos comunales a partir de datos regionales; por ejemplo, para ubicar en un mapa comunal un dato que sólo existe a nivel regional:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb163"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb167"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">datos_regionales</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  nombre_region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"Ñuble"</span>, <span class="st">"Los Lagos"</span><span class="op">)</span>,</span>
 <span>  valor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">30</span><span class="op">)</span></span>
@@ -1164,7 +1182,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </div>
 <p>Y con <code><a href="../reference/is_capital_regional.html">is_capital_regional()</a></code> puedes confirmar si una comuna es capital regional:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb165"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb169"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_capital_regional.html">is_capital_regional</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Santiago"</span>, <span class="st">"Puente Alto"</span>, <span class="st">"Valparaíso"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  TRUE FALSE  TRUE</code></pre>
@@ -1174,7 +1192,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h3>
 <p>Si tienes nombres de región y estás creando reportes o aplicaciones que usan las regiones dentro de párrafos, sabrás que hay regiones que se anteceden por preposiciones distintas (<em>Región “del” Maule, Región “de” O’Higgins</em>), e incluso sin preposiciones (no se escribe <em>Región “de” Metropolitana</em>). Para eso existe la función <code><a href="../reference/preposicion_region.html">preposicion_region()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb167"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb171"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Maule"</span>, <span class="st">"O'Higgins"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/preposicion_region.html">preposicion_region</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span></span></code></pre></div>
@@ -1184,7 +1202,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </div>
 <p>La mejor forma de obtener el nombre redactado de la región sería con, obviamente, <code><a href="../reference/redactar_region.html">redactar_region()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb169"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb173"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/redactar_region.html">redactar_region</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Región del Maule"    "Región de O'Higgins"</code></pre>
@@ -1194,7 +1212,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h2>
 <p>El paquete también contiene datos a nivel sub-comunal de Chile, como son las localidades. Las localidades son asentamientos o áreas subcomunales que no son entidades administrativas. Puedes consultarlas en la tabla <code><a href="../reference/localidades.html">territorial::localidades</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb171"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb175"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">localidades</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 29,256 × 6
@@ -1218,7 +1236,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h3>
 <p>Con la función <code><a href="../reference/ubicar_localidades.html">ubicar_localidades()</a></code>, podemos consultar nombres de localidades de Chile para ubicarlas geográficamente en la comuna donde se emplazan:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb173"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb177"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ubicar_localidades.html">ubicar_localidades</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Chada"</span>, <span class="st">"La Dormida"</span>, <span class="st">"Mallarauco"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>ℹ Buscando localidad 'Chada'</code></pre>
@@ -1277,7 +1295,7 @@ Levels: Norte Centro Sur Austral</code></pre>
 </h2>
 <p>Para poner a prueba tus conocimientos sobre las comunas y regiones de Chile, ejecuta <code><a href="../reference/trivia.html">trivia()</a></code> en tu consola de R, y responde las preguntas interactivas:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb187"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb191"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/trivia.html">trivia</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>También puedes <a href="https://bastianolea.github.io/territorial/articles/trivia.html">jugar la trivia en el navegador.</a></p>

@@ -20,15 +20,16 @@ de escirbir, o derechamente incorrectos. Por eso, al trabajar con datos
 se prefiere operar sobre los códigos únicos territoriales para eliminar
 posibilidades de error.
 
-El paquete [territorial](https://bastianolea.github.io/territorial)
-incluye la tabla de datos `territorios`, que presenta los códigos únicos
-territoriales de regiones, provincias y comunas, junto a sus nombres
-oficiales.
+El paquete `territorial` incluye la tabla de datos `territorios`, que
+presenta los códigos únicos territoriales de regiones, provincias y
+comunas, junto a sus nombres oficiales.
 
 ## Regiones
 
 Las **regiones** se identifican con un código entre 1 y 16, siendo 1
-Tarapacá, 16 Ñuble, y 13 la Región Metropolitana.
+Tarapacá, 16 Ñuble, y 13 la Región Metropolitana. Dentro de las
+funciones y tablas de datos del paquete `territorial`, el código
+regional se identifica como `codigo_region`.
 
 ``` r
 
@@ -108,6 +109,25 @@ territorial::territorios |>
     5          1403 Colchane                    14 Tamarugal
     6          1404 Huara                       14 Tamarugal
     7          1405 Pica                        14 Tamarugal       
+
+Algunas fuentes anteponen ceros a los códigos únicos territoriales, pero
+a lo largo del paquete `territorial` los CUT se tratan como números, por
+lo que carecen de un cero al inicio.
+
+Puedes confirmar si el código único territorial de una comuna es válido
+con la función
+[`is_codigo_comuna()`](https://bastianolea.github.io/territorial/reference/is_codigo_comuna.md):
+
+``` r
+
+is_codigo_comuna(1101)
+```
+
+    [1] TRUE
+
+Puedes obtener un vector de todos los códigos únicos territoriales de
+comunas con la función
+[`codigos_comunas()`](https://bastianolea.github.io/territorial/reference/codigos_comunas.md).
 
 ## Códigos Únicos Territoriales obsoletos
 

@@ -14,6 +14,11 @@ codigos_comunas()
 
 Vector de códigos de comunas de Chile
 
+## Detalles
+
+Para más información, revisa la viñeta:
+[`vignette("codigos_unicos_territoriales", package = "territorial")`](https://bastianolea.github.io/territorial/articles/codigos_unicos_territoriales.md)
+
 ## Ver también
 
 [`comunas()`](https://bastianolea.github.io/territorial/reference/comunas.md),

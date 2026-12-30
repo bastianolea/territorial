@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">territorial</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.21</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Cambiar la navegación">
@@ -55,12 +55,12 @@
     </div>
 
 
-<ul class="task-list"><li><p><label><input type="checkbox">no me gusta que diga <code>regiones_sucias</code> en la viñeta principal</label></p></li>
+<ul class="task-list"><li><p><label><input type="checkbox" checked>no me gusta que diga <code>regiones_sucias</code> en la viñeta principal</label></p></li>
 <li><p><label><input type="checkbox" checked>ubicar_comunas(nivel = “Provincia”)</label></p></li>
 <li><p><label><input type="checkbox">falta limpiar_provincias()</label></p></li>
 <li><p><label><input type="checkbox">agregar funciones de provincias a readme y primeros pasos</label></p></li>
 <li><p><label><input type="checkbox">limpiar_regiones es igual a limpiar_comunas, podría separarse en funciones</label></p></li>
-<li><p><label><input type="checkbox"><code>validar_codigos_comunas</code> usando <code><a href="reference/is_codigo_comuna.html">is_codigo_comuna()</a></code> o como <code>filter(codigo_comuna %in% codigos_comunas())</code></label></p></li>
+<li><p><label><input type="checkbox" checked><code>validar_codigos_comunas</code> usando <code><a href="reference/is_codigo_comuna.html">is_codigo_comuna()</a></code> o como <code>filter(codigo_comuna %in% codigos_comunas())</code></label></p></li>
 <li><p><label><input type="checkbox">funciones as_ también deberían convertir? Por ejemplo una provincia as_region, o una comuna as_provincia?!?!?!</label></p></li>
 </ul><p>Trivia: - [x] mensaje de bienvenida - [x] números de pregunta</p>
 <p>Agregar funciones nuevas a readme y primeros pasos: _ [x] capitales_regionales _ [x] as_capital_regional _ [x] is_capital_regional _ [x] trivia</p>
@@ -81,7 +81,7 @@
 <li><label><input type="checkbox" checked>clasificar regiones por zona (norte, centro, sur)</label></li>
 <li><label><input type="checkbox" checked><code><a href="reference/contar_comunas.html">contar_comunas()</a></code> = cuántas comunas únicas incluye, y si todas son válidas</label></li>
 <li><label><input type="checkbox">convertir códigos DEIS a comunas</label></li>
-<li><label><input type="checkbox"><code>confirmar_comunas()</code> = comparar si los códigos comunales corresponden con los nombres de comuna</label></li>
+<li><label><input type="checkbox"><code><a href="reference/confirmar_comunas.html">confirmar_comunas()</a></code> = comparar si los códigos comunales corresponden con los nombres de comuna</label></li>
 </ul></div>
 <div class="section level2">
 <h2 id="cambios">Cambios<a class="anchor" aria-label="anchor" href="#cambios"></a></h2>
@@ -135,7 +135,7 @@
 <div class="section level2">
 <h2 id="funciones">Funciones<a class="anchor" aria-label="anchor" href="#funciones"></a></h2>
 <p>Funciones con datos - [x] <code>territorios</code> = tabla con todos los datos territoriales (comuna, region, provincia, clasificaciones) - [ ] cambiar a función o no???? - [x] <code><a href="reference/comunas.html">comunas()</a></code> = retorna un vector con los nombres de comunas - [x] <code><a href="reference/localidades.html">localidades()</a></code> = xxx - [x] <code>clasificacion</code> = clasificación territorial de odepa</p>
-<p>Funciones de pruebas - [x] <code><a href="reference/is_nombre_comuna.html">is_nombre_comuna()</a></code> = revisa si el o los elementos son comunas; recibe nombres de comunas limpios o CUT - [x] <code><a href="reference/is_codigo_comuna.html">is_codigo_comuna()</a></code> = revisa si el o los elementos son códigos de comunas válidos - [x] <code><a href="reference/validar_comunas.html">validar_comunas()</a></code> = revisa el nivel de suciedad de los datos - revisar si la versión en minúscula/mayúscula es igual a la entregada - [ ] <code>is_isla()</code>/<code>is_continental()</code>? detectar comunas específicas con características particulares - [ ] <code>revisar_comunas()</code> cuántas comunas únicas incluye, y si todas son válidas - [ ] <code>confirmar_comunas()</code> = función que compare si los códigos comunales corresponden con los nombres de comuna existentes???</p>
+<p>Funciones de pruebas - [x] <code><a href="reference/is_nombre_comuna.html">is_nombre_comuna()</a></code> = revisa si el o los elementos son comunas; recibe nombres de comunas limpios o CUT - [x] <code><a href="reference/is_codigo_comuna.html">is_codigo_comuna()</a></code> = revisa si el o los elementos son códigos de comunas válidos - [x] <code><a href="reference/validar_comunas.html">validar_comunas()</a></code> = revisa el nivel de suciedad de los datos - revisar si la versión en minúscula/mayúscula es igual a la entregada - [ ] <code>is_isla()</code>/<code>is_continental()</code>? detectar comunas específicas con características particulares - [ ] <code>revisar_comunas()</code> cuántas comunas únicas incluye, y si todas son válidas - [ ] <code><a href="reference/confirmar_comunas.html">confirmar_comunas()</a></code> = función que compare si los códigos comunales corresponden con los nombres de comuna existentes???</p>
 <p>Funciones para corregir - [x] <code><a href="reference/limpiar_comunas.html">limpiar_comunas()</a></code> = limpia comunas y las deja estandarizadas - [x] <code><a href="reference/as_codigo_comuna.html">as_codigo_comuna()</a></code> = convierte nombre de comunas en CUT - [x] avisar si ninguno coincide con warnings - [x] <code><a href="reference/as_nombre_comuna.html">as_nombre_comuna()</a></code> = convierte CUT a nombre de comunas - [ ] <code><a href="reference/limpiar_regiones.html">limpiar_regiones()</a></code> = limpiar nombres de regiones - [ ] <code>abreviar_regiones()</code> = cambiar nombres de regiones a nombres cortos - [x] <code><a href="reference/abreviar_comunas.html">abreviar_comunas()</a></code> = cambiar nombres de comunas a nombres cortos - [x] <code><a href="reference/ordenar_regiones.html">ordenar_regiones()</a></code> = ordenar regiones de norte a sur</p>
 <p>Funciones de complementar datos Estas deberían aplicar distinto dependiendo si se le entrega el CUT o el nombre? - [-] <code>poblacion_comuna()</code> = agregar población de comunas - [ ] <code>superficie_comuna()</code> = agregar superficie - [ ] <code>coordenadas_municipio()</code> = agregar lat/long municipio - [x] <code><a href="reference/ubicar_localidades.html">ubicar_localidades()</a></code> = en qué comuna está una localidad - [x] <code><a href="reference/contextualizar.html">contextualizar()</a></code> = agrega variables territoriales faltantes - [x] <code><a href="reference/agregar_clasificacion.html">agregar_clasificacion()</a></code></p>
 </div>

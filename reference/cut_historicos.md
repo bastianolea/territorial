@@ -1,4 +1,4 @@
-# Códigos únicos territoriales históricos
+# Tabla de códigos comunales históricos
 
 Esta tabla contiene los códigos únicos territoriales de las comunas de
 Chile junto a los códigos que han tenido a través de los años. Sirve
