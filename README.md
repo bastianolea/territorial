@@ -68,12 +68,11 @@ También puedes instalar la versión de desarrollo desde
 pak::pak("bastianolea/territorial")
 ```
 
-## Usando `{territorial}`
+## Usando `territorial`
 
-Como su nombre lo dice, `{territorial}` entrega herramientas para
-trabajar con datos territoriales de Chile, entendidos como datos
-tabulares cuyas observaciones correspondan a comunas o regiones del
-país.
+Como su nombre lo dice, `territorial` entrega herramientas para trabajar
+con datos territoriales de Chile, entendidos como datos tabulares cuyas
+observaciones correspondan a comunas o regiones del país.
 
 La premisa del paquete es que tenemos una [tabla
 principal](https://bastianolea.github.io/territorial/articles/comunas_provincias_regiones.html),

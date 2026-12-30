@@ -379,12 +379,22 @@ Estas funciones son particularmente útiles para cuando estés [creando reportes
 
 ## Datos regionales
 
-Las siguientes son funciones de R centradas en las regiones de Chile. Puedes obtener las regiones con la función `regiones()`:
+Las siguientes son funciones de R centradas en las regiones de Chile. 
+
+Puedes obtener las regiones con la función `regiones()`:
 
 ```{r}
 library(territorial)
 
 regiones()
+```
+
+Para obtener los nombres de regiones a partir de sus códigos, usa `as_nombre_region()`, y para el caso inverso (convertir nombres en códigos), usa `as_codigo_region()`:
+
+```{r as_nombre_region}
+as_nombre_region(c(15, 4, 10))
+
+as_codigo_region(c("Maule", "Ñuble"))
 ```
 
 Las regiones con sus códigos territoriales puedes sacarlas de la tabla `territorial::territorios`:
@@ -401,46 +411,27 @@ regiones <- territorios |>
 
 regiones
 ```
-
-
-### Convertir entre nombres y códigos de regiones
-
-Para obtener los nombres de regiones a partir de sus códigos, usa `as_nombre_region()`, y para el caso inverso, `as_codigo_region()`:
-
-```{r as_nombre_region}
-as_nombre_region(c(15, 4, 10))
-
-as_codigo_region(c("Maule", "Ñuble"))
-```
-
-
 ### Ordenar regiones de Chile
 
 Cuando trabajamos datos de nivel regional, una necesidad común es [ordenar las regiones en el orden geográfico](https://bastianolea.rbind.io/blog/ordenar_regiones/); es decir, de norte a sur. Para ello existe la función `ordenar_regiones()`:
-
-```{r}
-regiones
-```
-
-Aquí tenemos las regiones en orden según su numeración (código único territorial de las regiones), pero queremos ordenarlas de norte a sur:
 
 ```{r ordenar_regiones}
 regiones |> 
   ordenar_regiones()
 ```
 
+Así obtenemos fácilmente las regiones de Chile ordenadas de norte a sur.
+
 ### Validación de calidad de nombres de regiones
 
 Otro problema que podemos tener son datos de regiones con los nombres mal escritos. Para eso tenemos la función `validar_regiones()`, que revisará los nombres de las regiones y reportará los problemas existentes:
 
 ```{r datos_validar_regiones}
-regiones_sucias <- tibble(nombre_region = c("los lagos", "nuble", "OHIGGINS", "Araucania"))
-
-regiones_sucias
+regiones <- c("los lagos", "nuble", "OHIGGINS", "Araucania")
 ```
 
 ```{r validar_regiones}
-regiones_sucias |> 
+regiones |> 
   validar_regiones()
 ```
 
@@ -452,29 +443,42 @@ Al igual que con la función `limpiar_comunas()`, existe la función `limpiar_re
 Veamos un ejemplo con una tabla de datos donde las regiones vienen mal escritas:
 
 ```{r}
-regiones_sucias <- tibble(nombre_region = c("NUBLE", "AISEN", "OHIGINS", "RM"))
-
-regiones_sucias
+regiones <- tibble(
+  nombre_region = c("NUBLE", "AISEN", "OHIGINS", "RM")
+  )
 ```
 
 Usamos `limpiar_regiones()` para obtener versiones válidas de los nombres:
 
 ```{r}
-regiones_sucias |> 
+regiones |> 
   limpiar_regiones() # asume que la columna es `nombre_region`
 ```
 
+#### Funciones para confirmar nombres de regiones
+
+Si necesitamos más control, también podemos confirmar los nombres manualmente consultando si las comunas son válidas:
+
+```{r is_nombre_region}
+nombres_regiones <- c("Maule", "Ñuble", "Biobío", "Basty")
+
+is_nombre_region(nombres_regiones)
+```
 
 ### Acortar nombres de regiones de Chile
 
 Hay regiones de Chile con nombres extensos, y que en ciertos contextos requieren de una versión más breve. Por ejemplo, no siempre es relevante leer "Libertador General" o "General Carlos Ibáñez del Campo". Para eso podemos `acortar_regiones()`:
 
 ```{r datos_agregar_macrozona}
+regiones <- territorios |> 
+  select(ends_with("region")) |> 
+  distinct()
+
 regiones |> 
   ordenar_regiones() |> 
-  mutate(nombre_region_corto = acortar_regiones(nombre_region))
+  mutate(nombre_region_corto = acortar_regiones(nombre_region),
+         .before = nombre_region)
 ```
-
 
 ### Clasificar regiones de Chile en macrozonas
 
@@ -503,15 +507,12 @@ tibble(codigo_region = c(1, 13, 12)) |>
 Para conocer en detalle cómo se compone cada tipo de macrozona, [revisa el artículo sobre macrozonas, que muestra mapas de cada una de ellas.](https://bastianolea.github.io/territorial/articles/mapas_regionales_macrozonas.html)
 
 
-
 ### Obtener comunas de una región
 
 Para saber qué comunas forman parte de una región, usa `obtener_comunas()`:
 
 ```{r}
-region <- regiones()[4]
-
-region
+region <- "Atacama"
 
 obtener_comunas(region)
 ```

@@ -1,5 +1,5 @@
 test_that("validar regiones correctas", {
-  expect_condition(
+  expect_message(
     validar_regiones(regiones()),
     regexp = "correcta"
   )
@@ -7,40 +7,37 @@ test_that("validar regiones correctas", {
   suppressMessages()
 
 test_that("validar regiones con mayúsculas", {
-  expect_warning(
+  expect_message(
     validar_regiones(c(
       toupper(regiones()[1:4]),
       regiones()[5:16]
     )),
     regexp = "escritas en mayúsculas"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar regiones con minúsculas", {
-  expect_warning(
+  expect_message(
     validar_regiones(c(
       tolower(regiones()[1:4]),
       regiones()[5:16]
     )),
     regexp = "escritas en minúsculas"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar regiones con preposiciones en mayúsculas", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("Región Del Maule")),
     regexp = "preposiciones.*mayúsculas"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar región con preposiciones bien escritas", {
-  expect_condition(
+  expect_message(
     validar_regiones("Región del Maule"),
     regexp = "correcta"
   )
@@ -48,16 +45,15 @@ test_that("validar región con preposiciones bien escritas", {
   suppressMessages()
 
 test_that("validar región Ñuble sin eñe", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("Nuble")),
     regexp = "sin eñe"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar región Ñuble con eñe", {
-  expect_condition(
+  expect_message(
     validar_regiones("Región de Ñuble"),
     regexp = "correcta"
   )
@@ -65,16 +61,15 @@ test_that("validar región Ñuble con eñe", {
   suppressMessages()
 
 test_that("validar región O'Higgins sin apóstrofo", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("OHiggins")),
     regexp = "sin su apóstrofo"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar región O'Higgins con apóstrofo", {
-  expect_condition(
+  expect_message(
     validar_regiones("Región del Libertador General Bernardo O'Higgins"),
     regexp = "correcta"
   )
@@ -82,26 +77,24 @@ test_that("validar región O'Higgins con apóstrofo", {
   suppressMessages()
 
 test_that("validar región O'Higgins con apóstrofo incorrecto", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("O´Higgins", "o`higgins", "o.higgins", "ohiggins")),
     regexp = "apóstrofo \\('\\) incorrecto"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 
 test_that("validar región Aysén con i latina", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("Aisén")),
     regexp = "'i' latina"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 test_that("validar región Aysén con y griega", {
-  expect_condition(
+  expect_message(
     validar_regiones("Región de Aysén del General Carlos Ibáñez del Campo"),
     regexp = "correcta"
   )
@@ -109,17 +102,16 @@ test_that("validar región Aysén con y griega", {
   suppressMessages()
 
 test_that("validar regiones sin sus preposiciones", {
-  expect_warning(
+  expect_message(
     validar_regiones(c("hola", "araucanía", "Lagos", "Los Lagos")),
     regexp = "sin sus preposiciones"
-  ) |>
-    suppressWarnings()
+  )
 }) |>
   suppressMessages()
 
 
 test_that("validar regiones desde dataframe", {
-  expect_condition(
+  expect_message(
     territorios |>
       validar_regiones(nombre_region),
     regexp = "correcta"
@@ -165,24 +157,25 @@ test_that(
   suppressMessages()
 
 test_that("validar_regiones detecta errores ortográficos de regiones", {
-  expect_warning(
-    suppressMessages(
-      validar_regiones(c("Nuble", "Maule"))
-    ),
+  expect_message(
+    validar_regiones(c("Nuble", "Maule")),
     "Ñuble"
-  )
-  expect_warning(
-    suppressMessages(validar_regiones(c("OHiggins", "Maule"))),
+  ) |>
+    suppressMessages()
+  expect_message(
+    validar_regiones(c("OHiggins", "Maule")),
     "apóstrofo"
-  )
-  # "Aisen" sin tilde también gatilla la advertencia de tildes
-  expect_warning(
-    expect_warning(
-      suppressMessages(validar_regiones(c("Aisen", "Maule"))),
+  ) |>
+    suppressMessages()
+  # "Aisen" sin tilde también gatilla el mensaje de tildes
+  expect_message(
+    expect_message(
+      validar_regiones(c("Aisen", "Maule")),
       "Aysén"
     ),
     "sin tilde"
-  )
+  ) |>
+    suppressMessages()
 })
 
 test_that("validar_regiones falla con datos de tipo incompatible", {
